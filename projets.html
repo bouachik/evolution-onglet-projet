@@ -1,0 +1,4598 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kayros - Projets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1CA7EC;
+      --primary-light: #e8f6fd;
+      --primary-dark: #0d8fd4;
+      --bg: #f3f6fb;
+      --white: #ffffff;
+      --sidebar-width: 220px;
+      --text-dark: #1e2a3a;
+      --text-mid: #5a6a7e;
+      --text-light: #8c9bae;
+      --border: #e4e9f0;
+      --border-light: #eef2f7;
+      --green: #27ae60;
+      --green-bg: #e8f8ef;
+      --blue: #2e86de;
+      --blue-bg: #e8f0fd;
+      --red: #c0392b;
+      --red-bg: #fce8e6;
+      --teal: #00a8a8;
+      --teal-bg: #e0f5f5;
+      --orange: #e67e22;
+      --orange-bg: #fef3e2;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+      --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+      --radius: 8px;
+      --radius-sm: 6px;
+      --drawer-width: 420px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-dark);
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* =================== SIDEBAR =================== */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--white);
+      border-right: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 100;
+    }
+
+    .sidebar-logo {
+      padding: 28px 24px 32px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sidebar-logo .logo-text {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-dark);
+    }
+
+    .sidebar-logo .logo-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: inline-block;
+      margin-left: 2px;
+      margin-bottom: 2px;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 0 12px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-mid);
+      transition: all 0.15s ease;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .nav-item:hover {
+      background: var(--bg);
+      color: var(--text-dark);
+    }
+
+    .nav-item.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 3px;
+      background: var(--primary);
+      border-radius: 0 3px 3px 0;
+    }
+
+    .nav-item .material-symbols-outlined {
+      font-size: 20px;
+    }
+
+    .sidebar-user {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sidebar-user .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .sidebar-user .user-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-user .user-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .sidebar-user .user-role {
+      font-size: 11px;
+      color: var(--text-light);
+    }
+
+    /* =================== MAIN CONTENT =================== */
+    .main {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      padding: 28px 32px;
+      transition: margin-right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .main.drawer-open {
+      margin-right: var(--drawer-width);
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .btn-new-project {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      padding: 10px 20px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+
+    .btn-new-project:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-new-project .material-symbols-outlined {
+      font-size: 18px;
+    }
+
+    /* =================== SEARCH BAR =================== */
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text-dark);
+      background: var(--white);
+      width: 170px;
+      transition: border-color 0.15s;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-light);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(28, 167, 236, 0.1);
+    }
+
+    .btn-search {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--text-dark);
+      color: var(--white);
+      border: none;
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+
+    .btn-search:hover {
+      background: #2c3e50;
+    }
+
+    .btn-search .material-symbols-outlined {
+      font-size: 16px;
+    }
+
+    .btn-filter {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--white);
+      color: var(--text-mid);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .btn-filter:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-filter .material-symbols-outlined {
+      font-size: 16px;
+    }
+
+    .btn-filter .plus {
+      color: var(--primary);
+      font-weight: 700;
+      margin-right: 2px;
+    }
+
+    .project-count {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 13px;
+      color: var(--text-mid);
+      cursor: pointer;
+    }
+
+    .project-count select {
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-dark);
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* =================== TABLE =================== */
+    .table-container {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid var(--border-light);
+      background: var(--white);
+    }
+
+    thead th:last-child {
+      text-align: right;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border-light);
+      transition: background 0.1s;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafe;
+    }
+
+    tbody td {
+      padding: 13px 16px;
+      font-size: 13px;
+      color: var(--text-dark);
+      vertical-align: middle;
+    }
+
+    .client-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .client-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      letter-spacing: 0.5px;
+    }
+
+    .avatar-re { background: #fce8e6; color: #c0392b; }
+    .avatar-tt { background: #e8f0fd; color: #2e86de; }
+    .avatar-dt { background: #e0f5f5; color: #00a8a8; }
+    .avatar-ss { background: var(--primary-light); color: var(--primary); }
+
+    .client-name {
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+
+    .client-name:hover {
+      color: var(--primary);
+    }
+
+    .offre-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      color: var(--text-mid);
+      background: var(--white);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .status-badge .material-symbols-outlined {
+      font-size: 14px;
+    }
+
+    .status-signe { background: var(--green-bg); color: var(--green); }
+    .status-souscription { background: var(--blue-bg); color: var(--blue); }
+    .status-sans-suite { background: var(--red-bg); color: var(--red); }
+    .status-envoye { background: var(--teal-bg); color: var(--teal); }
+
+    .derniere-action {
+      font-size: 12px;
+      color: var(--text-light);
+      font-style: italic;
+    }
+
+    .conseiller-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .conseiller-select {
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-mid);
+      cursor: default;
+      appearance: none;
+      padding-right: 16px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238c9bae' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0 center;
+    }
+
+    .actions-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .action-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      color: var(--text-light);
+      transition: all 0.15s;
+    }
+
+    .action-btn:hover {
+      background: var(--bg);
+      color: var(--text-dark);
+    }
+
+    .action-btn .material-symbols-outlined {
+      font-size: 18px;
+    }
+
+    .action-btn.lock-active {
+      color: var(--primary);
+    }
+
+    .btn-reprendre {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: none;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-reprendre:hover {
+      background: var(--primary-light);
+    }
+
+    /* =================== PAGINATION =================== */
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      padding: 16px 20px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .pagination button {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .pagination button:hover {
+      background: var(--bg);
+    }
+
+    .pagination button.active {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .pagination button.nav-arrow .material-symbols-outlined {
+      font-size: 18px;
+    }
+
+    /* =================== DRAWER OVERLAY =================== */
+    .drawer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.15);
+      z-index: 199;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* =================== DRAWER =================== */
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: var(--drawer-width);
+      background: var(--white);
+      z-index: 200;
+      box-shadow: var(--shadow-lg);
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: var(--text-light);
+      transition: all 0.15s;
+      z-index: 1;
+    }
+
+    .drawer-close:hover {
+      background: var(--bg);
+      color: var(--text-dark);
+    }
+
+    .drawer-close .material-symbols-outlined {
+      font-size: 20px;
+    }
+
+    .drawer-header {
+      text-align: center;
+      padding: 32px 24px 20px;
+    }
+
+    .drawer-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .drawer-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 2px;
+    }
+
+    .drawer-role {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-bottom: 12px;
+    }
+
+    .drawer-nav-arrows {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .drawer-nav-arrows button {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-light);
+      transition: all 0.15s;
+    }
+
+    .drawer-nav-arrows button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .drawer-nav-arrows .material-symbols-outlined {
+      font-size: 16px;
+    }
+
+    .drawer-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border-light);
+      padding: 0 24px;
+      margin-top: 8px;
+    }
+
+    .drawer-tab {
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-light);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+      white-space: nowrap;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: inherit;
+    }
+
+    .drawer-tab:hover {
+      color: var(--text-dark);
+    }
+
+    .drawer-tab.active {
+      color: var(--text-dark);
+      border-bottom-color: var(--text-dark);
+    }
+
+    .drawer-body {
+      padding: 20px 24px;
+      flex: 1;
+    }
+
+    .section-block {
+      margin-bottom: 20px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .section-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .section-check .material-symbols-outlined {
+      font-size: 14px;
+    }
+
+    .info-row {
+      margin-bottom: 14px;
+    }
+
+    .info-label {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-bottom: 3px;
+      text-transform: capitalize;
+    }
+
+    .info-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .info-value .modifier-link {
+      font-size: 12px;
+      color: var(--primary);
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .info-value .modifier-link:hover {
+      text-decoration: underline;
+    }
+
+    /* =================== DRAWER CTA BAR =================== */
+    .drawer-cta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 24px 18px;
+    }
+
+    .cta-icon {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-mid);
+      transition: all 0.18s ease;
+    }
+
+    .cta-icon:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(28, 167, 236, 0.15);
+    }
+
+    .cta-icon .material-symbols-outlined {
+      font-size: 19px;
+    }
+
+    .cta-icon .cta-tooltip {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: var(--text-dark);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+      padding: 5px 10px;
+      border-radius: 6px;
+      pointer-events: none;
+      opacity: 0;
+      transition: all 0.18s ease;
+      letter-spacing: 0.2px;
+    }
+
+    .cta-icon .cta-tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-top-color: var(--text-dark);
+    }
+
+    .cta-icon:hover .cta-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =================== TASK MODAL =================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: 12px;
+      width: 680px;
+      max-width: 94vw;
+      max-height: 90vh;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+      transform: translateY(16px) scale(0.97);
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-overlay.open .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 28px 20px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: var(--text-light);
+      transition: all 0.15s;
+    }
+
+    .modal-close:hover {
+      background: var(--bg);
+      color: var(--text-dark);
+    }
+
+    .modal-close .material-symbols-outlined {
+      font-size: 22px;
+    }
+
+    .modal-body {
+      padding: 24px 28px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 24px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group.right-col {
+      grid-column: 2;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-mid);
+    }
+
+    .form-label .required {
+      color: var(--red);
+      margin-left: 1px;
+    }
+
+    .form-select,
+    .form-input {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text-dark);
+      background: var(--white);
+      transition: border-color 0.15s;
+      width: 100%;
+      appearance: none;
+    }
+
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238c9bae' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    .form-select:focus,
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(28, 167, 236, 0.1);
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--text-light);
+    }
+
+    .form-textarea {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text-dark);
+      background: var(--white);
+      transition: border-color 0.15s;
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .select-with-avatar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.15s;
+      background: var(--white);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238c9bae' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+    }
+
+    .select-with-avatar:hover {
+      border-color: var(--primary);
+    }
+
+    .select-with-avatar .mini-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .select-with-avatar .select-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+
+    .priority-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .priority-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-light);
+      flex-shrink: 0;
+    }
+
+    .priority-dot.high { background: var(--red); }
+    .priority-dot.medium { background: var(--orange); }
+    .priority-dot.low { background: var(--primary); }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 28px 24px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .btn-modal-cancel {
+      background: none;
+      border: none;
+      color: var(--text-mid);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 8px 4px;
+      transition: color 0.15s;
+    }
+
+    .btn-modal-cancel:hover {
+      color: var(--text-dark);
+    }
+
+    .btn-modal-submit {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      padding: 11px 24px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+
+    .btn-modal-submit:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-modal-submit:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--text-dark);
+      color: var(--white);
+      padding: 12px 24px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      z-index: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast .material-symbols-outlined {
+      font-size: 18px;
+      color: var(--green);
+    }
+
+    /* =================== EMAIL COMPOSER =================== */
+    .email-composer {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      width: var(--drawer-width);
+      background: var(--white);
+      z-index: 210;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 0;
+      box-shadow: 0 -4px 24px rgba(0,0,0,0.12);
+      display: flex;
+      flex-direction: column;
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      height: calc(100vh - 46px);
+    }
+
+    .email-composer.open {
+      transform: translateY(0);
+    }
+
+    .email-composer.minimized {
+      transform: translateY(calc(100% - 46px));
+    }
+
+    .email-composer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--text-dark);
+      border-top-left-radius: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .email-composer-header span {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .email-header-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .email-header-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      color: rgba(255,255,255,0.7);
+      transition: all 0.12s;
+    }
+
+    .email-header-btn:hover {
+      color: var(--white);
+      background: rgba(255,255,255,0.12);
+    }
+
+    .email-header-btn .material-symbols-outlined {
+      font-size: 18px;
+    }
+
+    .email-composer-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      min-height: 0;
+    }
+
+    .email-field {
+      display: flex;
+      align-items: center;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border-light);
+      gap: 10px;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .email-field-label {
+      color: var(--text-light);
+      font-weight: 500;
+      flex-shrink: 0;
+      min-width: 28px;
+    }
+
+    .email-field-value {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .email-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 4px 10px 4px 4px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-dark);
+      max-width: 100%;
+    }
+
+    .email-chip .chip-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .email-chip .chip-email {
+      color: var(--text-light);
+      font-weight: 400;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .email-field-action {
+      color: var(--text-light);
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .email-field-action:hover {
+      color: var(--primary);
+    }
+
+    .email-field input {
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-dark);
+      flex: 1;
+      background: none;
+    }
+
+    .email-field input::placeholder {
+      color: var(--text-light);
+    }
+
+    .email-body-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 20px;
+      min-height: 0;
+      position: relative;
+      overflow-y: auto;
+    }
+
+    .email-templates-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-mid);
+      cursor: pointer;
+      background: var(--white);
+      transition: all 0.15s;
+      margin-bottom: 10px;
+      align-self: flex-start;
+    }
+
+    .email-templates-trigger:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .email-templates-trigger .material-symbols-outlined {
+      font-size: 16px;
+    }
+
+    .email-textarea {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-dark);
+      resize: none;
+      line-height: 1.7;
+      min-height: 200px;
+    }
+
+    .email-textarea::placeholder {
+      color: var(--text-light);
+    }
+
+    .email-signature {
+      border-top: 1px solid var(--border-light);
+      padding-top: 10px;
+      margin-top: 8px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--text-mid);
+      flex-shrink: 0;
+    }
+
+    .email-signature strong {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .email-signature .sig-name {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .email-composer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      border-top: 1px solid var(--border-light);
+      flex-shrink: 0;
+    }
+
+    .email-footer-left {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .email-toolbar-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      color: var(--text-light);
+      transition: all 0.12s;
+    }
+
+    .email-toolbar-btn:hover {
+      background: var(--bg);
+      color: var(--text-dark);
+    }
+
+    .email-toolbar-btn .material-symbols-outlined {
+      font-size: 18px;
+    }
+
+    .email-footer-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-email-cancel {
+      background: none;
+      border: none;
+      color: var(--text-mid);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 6px 4px;
+      transition: color 0.12s;
+    }
+
+    .btn-email-cancel:hover {
+      color: var(--text-dark);
+    }
+
+    .btn-email-send {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.12s;
+    }
+
+    .btn-email-send:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-email-send .material-symbols-outlined {
+      font-size: 16px;
+    }
+
+    /* Templates dropdown */
+    .templates-dropdown {
+      position: absolute;
+      top: 0;
+      left: 16px;
+      right: 16px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-4px);
+      transition: all 0.18s ease;
+    }
+
+    .templates-dropdown.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .templates-dropdown-header {
+      padding: 12px 14px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .template-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: background 0.1s;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .template-item:last-child {
+      border-bottom: none;
+    }
+
+    .template-item:hover {
+      background: #f8fafe;
+    }
+
+    .template-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .template-icon .material-symbols-outlined {
+      font-size: 17px;
+    }
+
+    .template-icon.tpl-warning { background: var(--orange-bg); color: var(--orange); }
+    .template-icon.tpl-error { background: var(--red-bg); color: var(--red); }
+    .template-icon.tpl-info { background: var(--blue-bg); color: var(--blue); }
+
+    .template-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .template-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 2px;
+    }
+
+    .template-desc {
+      font-size: 11px;
+      color: var(--text-light);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* =================== QUALIFICATION DROPDOWN =================== */
+    .qualification-wrapper {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    .qualification-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--white);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-mid);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .qualification-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .qualification-btn .material-symbols-outlined {
+      font-size: 16px;
+      transition: transform 0.15s;
+    }
+
+    .qualification-btn.open .material-symbols-outlined {
+      transform: rotate(180deg);
+    }
+
+    .qualification-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 240px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(-4px);
+      transition: all 0.18s ease;
+      padding: 6px 0;
+    }
+
+    .qualification-dropdown.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .qual-section-title {
+      padding: 8px 16px 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .qual-divider {
+      height: 1px;
+      background: var(--border-light);
+      margin: 6px 0;
+    }
+
+    .qual-item {
+      padding: 8px 16px;
+      font-size: 13px;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+
+    .qual-item:hover {
+      background: #f8fafe;
+    }
+
+    .qual-item.active {
+      color: var(--primary);
+      font-weight: 600;
+      background: var(--primary-light);
+    }
+
+    .qual-item.qual-status {
+      color: var(--teal);
+    }
+
+    .qual-item.qual-status:hover {
+      background: var(--teal-bg);
+    }
+
+    /* =================== ACTIVITIES TIMELINE =================== */
+    .activity-timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .activity-timeline::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: var(--border-light);
+    }
+
+    .activity-item {
+      position: relative;
+      padding-bottom: 20px;
+    }
+
+    .activity-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .activity-dot {
+      position: absolute;
+      left: -28px;
+      top: 2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .activity-dot .material-symbols-outlined {
+      font-size: 14px;
+    }
+
+    .activity-dot.dot-email { background: var(--blue-bg); color: var(--blue); }
+    .activity-dot.dot-call-answered { background: var(--green-bg); color: var(--green); }
+    .activity-dot.dot-call-missed { background: var(--red-bg); color: var(--red); }
+    .activity-dot.dot-call-voicemail { background: var(--orange-bg); color: var(--orange); }
+    .activity-dot.dot-qualification { background: var(--orange-bg); color: var(--orange); }
+    .activity-dot.dot-status { background: var(--teal-bg); color: var(--teal); }
+
+    .badge-qualification { background: var(--orange-bg); color: var(--orange); }
+    .badge-status { background: var(--teal-bg); color: var(--teal); }
+
+    .activity-card {
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      border: 1px solid var(--border-light);
+    }
+
+    .activity-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .activity-type {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .activity-type .activity-badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-aircall { background: #e0f5e9; color: #16a34a; }
+    .badge-email { background: var(--blue-bg); color: var(--blue); }
+
+    .activity-time {
+      font-size: 11px;
+      color: var(--text-light);
+      white-space: nowrap;
+    }
+
+    .activity-detail {
+      font-size: 12px;
+      color: var(--text-mid);
+      line-height: 1.5;
+    }
+
+    .activity-detail strong {
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+
+    .activity-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .activity-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--text-light);
+    }
+
+    .activity-meta-item .material-symbols-outlined {
+      font-size: 14px;
+    }
+
+    .activity-meta-item.clickable {
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .activity-meta-item.clickable:hover {
+      text-decoration: underline;
+    }
+
+    .activity-empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-light);
+    }
+
+    .activity-empty .material-symbols-outlined {
+      font-size: 40px;
+      margin-bottom: 10px;
+      opacity: 0.4;
+    }
+
+    .activity-empty p {
+      font-size: 13px;
+    }
+
+    .activity-filters {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .activity-filter-btn {
+      padding: 5px 12px;
+      border-radius: 16px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text-mid);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.12s;
+    }
+
+    .activity-filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .activity-filter-btn.active {
+      background: var(--text-dark);
+      color: var(--white);
+      border-color: var(--text-dark);
+    }
+
+    /* =================== LIVE NOTIFICATIONS =================== */
+    .notif-stack {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      z-index: 700;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+      width: 380px;
+    }
+
+    .notif-banner {
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+      display: flex;
+      gap: 14px;
+      padding: 16px 18px;
+      pointer-events: auto;
+      transform: translateX(420px);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+      opacity: 0;
+      cursor: pointer;
+      border-left: 4px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .notif-banner.show {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .notif-banner.exit {
+      transform: translateX(420px);
+      opacity: 0;
+    }
+
+    .notif-banner.notif-task {
+      border-left-color: var(--orange);
+    }
+
+    .notif-banner.notif-call {
+      border-left-color: var(--green);
+    }
+
+    .notif-banner::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      background: var(--primary);
+      animation: notifTimer 8s linear forwards;
+    }
+
+    @keyframes notifTimer {
+      from { width: 100%; }
+      to { width: 0%; }
+    }
+
+    .notif-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .notif-icon .material-symbols-outlined {
+      font-size: 22px;
+    }
+
+    .notif-icon.icon-task {
+      background: var(--orange-bg);
+      color: var(--orange);
+    }
+
+    .notif-icon.icon-call {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .notif-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .notif-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .notif-title .notif-tag {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .notif-tag.tag-task { background: var(--orange-bg); color: var(--orange); }
+    .notif-tag.tag-call { background: var(--green-bg); color: var(--green); }
+
+    .notif-body {
+      font-size: 12px;
+      color: var(--text-mid);
+      line-height: 1.5;
+    }
+
+    .notif-body strong {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .notif-time {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    .notif-dismiss {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 22px;
+      height: 22px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: var(--text-light);
+      opacity: 0;
+      transition: all 0.12s;
+    }
+
+    .notif-banner:hover .notif-dismiss {
+      opacity: 1;
+    }
+
+    .notif-dismiss:hover {
+      background: var(--bg);
+      color: var(--text-dark);
+    }
+
+    .notif-dismiss .material-symbols-outlined {
+      font-size: 16px;
+    }
+
+    .notif-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .notif-action-btn {
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.12s;
+    }
+
+    .notif-action-btn.primary {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .notif-action-btn.primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .notif-action-btn.secondary {
+      background: var(--bg);
+      color: var(--text-mid);
+    }
+
+    .notif-action-btn.secondary:hover {
+      background: var(--border);
+    }
+
+    /* Sidebar notification badge */
+    .nav-badge {
+      min-width: 18px;
+      height: 18px;
+      border-radius: 9px;
+      background: var(--red);
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: auto;
+      padding: 0 5px;
+    }
+
+    .nav-badge:empty,
+    .nav-badge.hidden {
+      display: none;
+    }
+
+    /* Notifications page */
+    .btn-mark-all-read {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text-mid);
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.12s;
+    }
+
+    .btn-mark-all-read:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-mark-all-read .material-symbols-outlined { font-size: 17px; }
+
+    .notif-page-filters {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .notif-page-filter {
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text-mid);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.12s;
+    }
+
+    .notif-page-filter:hover { border-color: var(--primary); color: var(--primary); }
+    .notif-page-filter.active { background: var(--text-dark); color: var(--white); border-color: var(--text-dark); }
+
+    .notif-page-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--border-light);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notif-page-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--white);
+      cursor: pointer;
+      transition: background 0.1s;
+      position: relative;
+    }
+
+    .notif-page-item:hover { background: #f8fafe; }
+
+    .notif-page-item.unread {
+      background: #f0f7ff;
+    }
+
+    .notif-page-item.unread::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+    }
+
+    .notif-page-item.unread.type-task::before { background: var(--orange); }
+    .notif-page-item.unread.type-call::before { background: var(--green); }
+
+    .npi-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .npi-icon .material-symbols-outlined { font-size: 20px; }
+    .npi-icon.npi-task { background: var(--orange-bg); color: var(--orange); }
+    .npi-icon.npi-call { background: var(--green-bg); color: var(--green); }
+
+    .npi-content { flex: 1; min-width: 0; }
+
+    .npi-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .npi-body {
+      font-size: 12px;
+      color: var(--text-mid);
+      line-height: 1.5;
+    }
+
+    .npi-body strong { color: var(--text-dark); font-weight: 600; }
+
+    .npi-time {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    .npi-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .npi-action-btn {
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      background: var(--primary);
+      color: var(--white);
+      transition: background 0.12s;
+    }
+
+    .npi-action-btn:hover { background: var(--primary-dark); }
+
+    .npi-unread-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    .notif-page-empty {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 60px 20px;
+      text-align: center;
+      color: var(--text-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notif-page-empty .material-symbols-outlined {
+      font-size: 48px;
+      margin-bottom: 12px;
+      opacity: 0.3;
+    }
+
+    .notif-page-empty p { font-size: 14px; }
+
+    /* Simulation bar */
+    .sim-bar {
+      position: fixed;
+      bottom: 0;
+      left: var(--sidebar-width);
+      right: 0;
+      background: var(--text-dark);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 300;
+    }
+
+    .sim-bar-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-right: 4px;
+    }
+
+    .sim-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.8);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.12s;
+    }
+
+    .sim-btn:hover {
+      background: rgba(255,255,255,0.12);
+      color: var(--white);
+      border-color: rgba(255,255,255,0.3);
+    }
+
+    .sim-btn .material-symbols-outlined {
+      font-size: 16px;
+    }
+
+    .sim-btn.sim-task { color: var(--orange); border-color: rgba(230,126,34,0.3); }
+    .sim-btn.sim-task:hover { background: rgba(230,126,34,0.12); }
+    .sim-btn.sim-call { color: var(--green); border-color: rgba(39,174,96,0.3); }
+    .sim-btn.sim-call:hover { background: rgba(39,174,96,0.12); }
+
+    /* =================== PAGE SWITCHING =================== */
+    .page-content { display: none; }
+    .page-content.active { display: block; }
+
+    /* =================== RAPPELS PAGE =================== */
+    .stats-bar {
+      display: flex;
+      gap: 1px;
+      background: var(--border-light);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-card {
+      flex: 1;
+      background: var(--white);
+      padding: 18px 20px;
+      text-align: left;
+    }
+
+    .stat-number {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stat-label .stat-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .stat-dot.dot-blue { background: var(--primary); }
+    .stat-dot.dot-green { background: var(--green); }
+    .stat-dot.dot-orange { background: var(--orange); }
+    .stat-dot.dot-red { background: var(--red); }
+    .stat-dot.dot-gray { background: var(--text-light); }
+
+    .task-filters {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .task-filter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .task-filter-tab {
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text-mid);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.12s;
+    }
+
+    .task-filter-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .task-filter-tab.active { background: var(--text-dark); color: var(--white); border-color: var(--text-dark); }
+
+    .task-search {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .task-search input {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-right: none;
+      border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+      font-size: 12px;
+      font-family: inherit;
+      color: var(--text-dark);
+      background: var(--white);
+      width: 180px;
+      outline: none;
+    }
+
+    .task-search input:focus { border-color: var(--primary); }
+    .task-search input::placeholder { color: var(--text-light); }
+
+    .task-search button {
+      padding: 8px 12px;
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+
+    .task-search button .material-symbols-outlined { font-size: 16px; }
+
+    .task-row td { cursor: pointer; }
+    .task-row:hover { background: #f0f7ff !important; }
+
+    .task-name-primary {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text-dark);
+    }
+
+    .task-name-sub {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    .task-contact-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .task-contact-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .task-contact-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+
+    .task-contact-ddn {
+      font-size: 11px;
+      color: var(--text-light);
+    }
+
+    .task-coord {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .task-coord span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text-mid);
+    }
+
+    .task-coord .material-symbols-outlined { font-size: 14px; color: var(--text-light); }
+
+    .task-status-badge {
+      display: inline-flex;
+      padding: 4px 12px;
+      border-radius: 14px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .task-status-badge.status-todo { background: var(--primary-light); color: var(--primary); }
+    .task-status-badge.status-done { background: var(--green-bg); color: var(--green); }
+
+    .task-assignee {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-mid);
+    }
+
+    .task-assignee .mini-avatar {
+      width: 26px;
+      height: 26px;
+      font-size: 10px;
+    }
+
+    /* =================== TASK DETAIL PANEL =================== */
+    .task-detail-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.4);
+      z-index: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .task-detail-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .task-detail-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 820px;
+      max-width: 95vw;
+      background: var(--white);
+      z-index: 510;
+      box-shadow: var(--shadow-lg);
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      overflow: hidden;
+    }
+
+    .task-detail-panel.open { transform: translateX(0); }
+
+    .task-detail-left {
+      flex: 1;
+      padding: 28px 32px;
+      overflow-y: auto;
+      border-right: 1px solid var(--border-light);
+    }
+
+    .task-detail-right {
+      width: 300px;
+      padding: 28px 24px;
+      overflow-y: auto;
+      background: #fafbfd;
+      flex-shrink: 0;
+    }
+
+    .tdl-close {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: var(--text-light);
+      transition: all 0.12s;
+      z-index: 1;
+    }
+
+    .tdl-close:hover { background: var(--bg); color: var(--text-dark); }
+    .tdl-close .material-symbols-outlined { font-size: 20px; }
+
+    .tdl-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tdl-title .material-symbols-outlined { font-size: 20px; color: var(--orange); }
+
+    .tdl-subtitle {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .btn-mark-done {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px;
+      border-radius: var(--radius);
+      border: none;
+      background: var(--green);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.12s;
+      margin-bottom: 24px;
+    }
+
+    .btn-mark-done:hover { background: #219a52; }
+    .btn-mark-done .material-symbols-outlined { font-size: 18px; }
+
+    .tdl-props-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+    }
+
+    .tdl-prop {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 13px;
+    }
+
+    .tdl-prop-icon { color: var(--text-light); }
+    .tdl-prop-icon .material-symbols-outlined { font-size: 16px; }
+    .tdl-prop-label { color: var(--text-light); min-width: 110px; }
+    .tdl-prop-value { color: var(--text-dark); font-weight: 500; }
+
+    /* Right panel */
+    .tdr-contact-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-light);
+    }
+
+    .tdr-contact-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tdr-contact-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .tdr-contact-details {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    .tdr-contact-details a {
+      color: var(--primary);
+      text-decoration: none;
+      margin-left: 12px;
+      font-weight: 500;
+    }
+
+    .tdr-project-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 12px;
+    }
+
+    .tdr-project-link span {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    .tdr-project-link a {
+      font-size: 12px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tdr-project-link a:hover { text-decoration: underline; }
+
+    .tdr-offer-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-light);
+    }
+
+    .tdr-offer-name {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .tdr-offer-price {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .tdr-offer-price-annual {
+      font-size: 11px;
+      color: var(--text-light);
+      font-weight: 400;
+    }
+
+    .tdr-offer-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      font-size: 12px;
+    }
+
+    .tdr-offer-meta div { display: flex; flex-direction: column; gap: 2px; }
+    .tdr-offer-meta .meta-label { color: var(--text-light); }
+    .tdr-offer-meta .meta-value { color: var(--text-dark); font-weight: 500; }
+
+    .tdr-actions {
+      display: flex;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .tdr-action-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.12s;
+    }
+
+    .tdr-action-btn:hover { opacity: 0.85; }
+    .tdr-action-btn.btn-relaunch { background: var(--teal); color: var(--white); }
+    .tdr-action-btn.btn-resume { background: var(--text-dark); color: var(--white); }
+
+    .tdr-activity-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-mid);
+      margin-top: 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tdr-activity-title .material-symbols-outlined { font-size: 16px; }
+
+    .tdr-mini-activity {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      font-size: 12px;
+      color: var(--text-mid);
+    }
+
+    .tdr-mini-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* =================== CLOSE TASK MODAL =================== */
+    .close-task-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .close-task-modal.open { opacity: 1; pointer-events: auto; }
+
+    .close-task-box {
+      background: var(--white);
+      border-radius: 12px;
+      width: 420px;
+      max-width: 92vw;
+      padding: 28px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+      transform: scale(0.96);
+      transition: transform 0.2s ease;
+    }
+
+    .close-task-modal.open .close-task-box { transform: scale(1); }
+
+    .ctm-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .ctm-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctm-title .material-symbols-outlined { font-size: 18px; color: var(--orange); }
+
+    .ctm-close {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: var(--text-light);
+    }
+
+    .ctm-close:hover { background: var(--bg); color: var(--text-dark); }
+
+    .ctm-body label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-mid);
+      margin-bottom: 6px;
+    }
+
+    .ctm-body label .required { color: var(--red); }
+
+    .ctm-body select,
+    .ctm-body textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+
+    .ctm-body textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .ctm-body select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238c9bae' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px; cursor: pointer; }
+
+    .btn-close-task {
+      width: 100%;
+      padding: 12px;
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.12s;
+    }
+
+    .btn-close-task:hover { background: #a93226; }
+
+    /* =================== RESPONSIVE =================== */
+    @media (max-width: 1200px) {
+      .search-input { width: 140px; }
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { width: 60px; }
+      .sidebar .nav-label, .sidebar .logo-text, .sidebar .logo-dot,
+      .sidebar .user-info { display: none; }
+      .sidebar-logo { padding: 20px 12px; justify-content: center; }
+      .sidebar-nav { padding: 0 6px; }
+      .nav-item { justify-content: center; padding: 12px; }
+      .sidebar-user { justify-content: center; }
+      .main { margin-left: 60px; padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-text">KAYROS</span><span class="logo-dot"></span>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item" href="#">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span class="nav-label">Tableau de bord</span>
+      </a>
+      <a class="nav-item active" href="#" data-page="projets">
+        <span class="material-symbols-outlined">folder_open</span>
+        <span class="nav-label">Projets</span>
+      </a>
+      <a class="nav-item" href="#">
+        <span class="material-symbols-outlined">description</span>
+        <span class="nav-label">Contrats</span>
+      </a>
+      <a class="nav-item" href="#" id="navNotifications" data-page="notifications">
+        <span class="material-symbols-outlined">notifications</span>
+        <span class="nav-label">Notifications</span>
+        <span class="nav-badge hidden" id="navBadge"></span>
+      </a>
+      <a class="nav-item" href="#" data-page="rappels">
+        <span class="material-symbols-outlined">task_alt</span>
+        <span class="nav-label">Tâches</span>
+      </a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="user-avatar">SS</div>
+      <div class="user-info">
+        <span class="user-name">Superviseur SNCA</span>
+        <span class="user-role">Superviseur</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main" id="mainContent">
+
+    <!-- PAGE: PROJETS -->
+    <div class="page-content active" id="pageProjets">
+      <div class="page-header">
+        <h1 class="page-title">Projets</h1>
+        <button class="btn-new-project">
+          <span class="material-symbols-outlined">add</span>
+          Nouveau Projet
+        </button>
+      </div>
+      <div class="search-bar">
+        <input class="search-input" type="text" placeholder="Nom client" />
+        <input class="search-input" type="text" placeholder="Prénom client" />
+        <input class="search-input" type="text" placeholder="Nom conseiller" />
+        <input class="search-input" type="text" placeholder="Prénom conseiller" />
+        <button class="btn-search">
+          <span class="material-symbols-outlined">search</span>
+          Rechercher
+        </button>
+        <button class="btn-filter">
+          <span class="plus">+</span> Offres
+          <span class="material-symbols-outlined">expand_more</span>
+        </button>
+        <button class="btn-filter">
+          <span class="plus">+</span> Filtrer par statut
+          <span class="material-symbols-outlined">expand_more</span>
+        </button>
+        <div class="project-count">
+          <select>
+            <option>10 Projets</option>
+            <option>25 Projets</option>
+            <option>50 Projets</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>Client</th>
+              <th>Offre</th>
+              <th>Statut</th>
+              <th>Dernière action</th>
+              <th>Créé le</th>
+              <th>Conseiller</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="projectsBody"></tbody>
+        </table>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </div>
+
+    <!-- PAGE: RAPPELS / TACHES -->
+    <div class="page-content" id="pageRappels">
+      <div class="page-header">
+        <h1 class="page-title">Liste des tâches</h1>
+      </div>
+      <div class="stats-bar" id="taskStats">
+        <div class="stat-card"><div class="stat-number" id="statTotal">0</div><div class="stat-label"><span class="stat-dot dot-blue"></span> Nombre total des tâches</div></div>
+        <div class="stat-card"><div class="stat-number" id="statAuto">0</div><div class="stat-label"><span class="stat-dot dot-green"></span> Tâches créées automatiquement</div></div>
+        <div class="stat-card"><div class="stat-number" id="statTodo">0</div><div class="stat-label"><span class="stat-dot dot-orange"></span> Les tâches qui reste à faire</div></div>
+        <div class="stat-card"><div class="stat-number" id="statDone">0</div><div class="stat-label"><span class="stat-dot dot-red"></span> Les tâches clôturées</div></div>
+        <div class="stat-card"><div class="stat-number" id="statUnassigned">0</div><div class="stat-label"><span class="stat-dot dot-gray"></span> Tâches non assignées</div></div>
+      </div>
+      <div class="task-filters">
+        <div class="task-filter-tabs">
+          <button class="task-filter-tab active" data-tfilter="all">Tous</button>
+          <button class="task-filter-tab" data-tfilter="todo">À faire</button>
+          <button class="task-filter-tab" data-tfilter="done">Terminé</button>
+        </div>
+        <div class="task-search">
+          <input type="text" placeholder="Chercher par titre" id="taskSearchInput" />
+          <button><span class="material-symbols-outlined">search</span></button>
+        </div>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Tâche</th>
+              <th>Échéance</th>
+              <th>Contact</th>
+              <th>Coordonnées</th>
+              <th>Statut</th>
+              <th>Assignée à</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tasksBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PAGE: NOTIFICATIONS -->
+    <div class="page-content" id="pageNotifications">
+      <div class="page-header">
+        <h1 class="page-title">Notifications</h1>
+        <button class="btn-mark-all-read" id="btnMarkAllRead">
+          <span class="material-symbols-outlined">done_all</span>
+          Tout marquer comme lu
+        </button>
+      </div>
+      <div class="notif-page-filters">
+        <button class="notif-page-filter active" data-nfilter="all">Toutes</button>
+        <button class="notif-page-filter" data-nfilter="task">Tâches</button>
+        <button class="notif-page-filter" data-nfilter="call">Appels manqués</button>
+        <button class="notif-page-filter" data-nfilter="unread">Non lues</button>
+      </div>
+      <div class="notif-page-list" id="notifPageList"></div>
+    </div>
+  </main>
+
+  <!-- TASK DETAIL PANEL -->
+  <div class="task-detail-overlay" id="taskDetailOverlay"></div>
+  <div class="task-detail-panel" id="taskDetailPanel">
+    <button class="tdl-close" id="taskDetailClose"><span class="material-symbols-outlined">close</span></button>
+    <div class="task-detail-left" id="taskDetailLeft"></div>
+    <div class="task-detail-right" id="taskDetailRight"></div>
+  </div>
+
+  <!-- CLOSE TASK MODAL -->
+  <div class="close-task-modal" id="closeTaskModal">
+    <div class="close-task-box">
+      <div class="ctm-header">
+        <div class="ctm-title"><span class="material-symbols-outlined">warning</span> <span id="ctmTitleText">Clôturer la tâche</span></div>
+        <button class="ctm-close" id="ctmClose"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="ctm-body">
+        <p style="font-size:13px;color:var(--text-mid);margin-bottom:16px;">Merci de fournir le résultat de cette tâche</p>
+        <label>Résultat de la tâche <span class="required">*</span></label>
+        <select id="ctmResult">
+          <option value="">-- Sélectionner --</option>
+          <option value="NRP">NRP</option>
+          <option value="Rappel planifié">Rappel planifié</option>
+          <option value="Converti">Converti</option>
+          <option value="Faux numéro">Faux numéro</option>
+          <option value="Hors cible">Hors cible</option>
+          <option value="Lead perdu">Lead perdu</option>
+        </select>
+        <label>Autre plan</label>
+        <textarea id="ctmNote" placeholder="Permet de laisser des notes ou info importantes"></textarea>
+        <button class="btn-close-task" id="ctmSubmit">Terminer la tâche</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER OVERLAY -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- CONTACT DRAWER -->
+  <div class="drawer" id="contactDrawer">
+    <button class="drawer-close" id="drawerClose">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+    <div class="drawer-header">
+      <div class="drawer-avatar" id="drawerAvatar">RE</div>
+      <div class="drawer-name" id="drawerFullName">Redouane EL FARHAOUI</div>
+      <div class="drawer-role">Conseiller</div>
+      <div class="qualification-wrapper">
+        <button class="qualification-btn" id="qualificationBtn">
+          <span id="qualificationLabel">Sélectionner</span>
+          <span class="material-symbols-outlined">expand_more</span>
+        </button>
+        <div class="qualification-dropdown" id="qualificationDropdown">
+          <div class="qual-section-title">Qualification prospect</div>
+          <div class="qual-item" data-qual="Faux numéro">Faux numéro</div>
+          <div class="qual-item" data-qual="NRP/Répondeur/Occupé">NRP/Répondeur/Occupé</div>
+          <div class="qual-item" data-qual="Fausse identité">Fausse identité</div>
+          <div class="qual-item" data-qual="Convertir Prospect">Convertir Prospect</div>
+          <div class="qual-item" data-qual="Numéro Fantaisiste">Numéro Fantaisiste</div>
+          <div class="qual-item" data-qual="Doublon">Doublon</div>
+          <div class="qual-item" data-qual="Hors cible">Hors cible</div>
+          <div class="qual-item" data-qual="Lead perdu">Lead perdu</div>
+        </div>
+      </div>
+      <div class="drawer-nav-arrows">
+        <button id="drawerPrev"><span class="material-symbols-outlined">chevron_left</span></button>
+        <button id="drawerNext"><span class="material-symbols-outlined">chevron_right</span></button>
+      </div>
+    </div>
+    <div class="drawer-cta-bar">
+      <button class="cta-icon" id="btnCreateTask">
+        <span class="material-symbols-outlined">add_task</span>
+        <span class="cta-tooltip">Créer une tâche</span>
+      </button>
+      <button class="cta-icon" data-action="call">
+        <span class="material-symbols-outlined">call</span>
+        <span class="cta-tooltip">Appeler</span>
+      </button>
+      <button class="cta-icon" data-action="email">
+        <span class="material-symbols-outlined">mail</span>
+        <span class="cta-tooltip">Envoyer un email</span>
+      </button>
+    </div>
+    <div class="drawer-tabs">
+      <button class="drawer-tab active" data-tab="informations">Informations</button>
+      <button class="drawer-tab" data-tab="projets">Projets (9)</button>
+      <button class="drawer-tab" data-tab="activites">Activités</button>
+      <button class="drawer-tab" data-tab="notes">Notes</button>
+    </div>
+    <div class="drawer-body" id="drawerBody">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+
+  <!-- TASK CREATION MODAL -->
+  <div class="modal-overlay" id="taskModalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">Créer une nouvelle tâche</span>
+        <button class="modal-close" id="taskModalClose">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <!-- Left column -->
+        <div class="form-group">
+          <label class="form-label">Type de tâche</label>
+          <select class="form-select" id="taskType">
+            <option value="manuelle">Tâche manuelle</option>
+            <option value="appel">Appel</option>
+            <option value="email">Email</option>
+            <option value="relance">Relance</option>
+          </select>
+        </div>
+
+        <!-- Right column -->
+        <div class="form-group right-col">
+          <label class="form-label">Titre<span class="required">*</span></label>
+          <input class="form-input" type="text" id="taskTitle" placeholder="Nom de la tâche" />
+        </div>
+
+        <!-- Left column -->
+        <div class="form-group">
+          <label class="form-label">Champ associé<span class="required">*</span></label>
+          <div class="select-with-avatar" id="taskContact">
+            <div class="mini-avatar avatar-re" id="taskContactAvatar">RE</div>
+            <span class="select-name" id="taskContactName">REDOUANE EL FARHAOUI</span>
+          </div>
+        </div>
+
+        <!-- Right column row-span: Instruction -->
+        <div class="form-group right-col" style="grid-row: span 3;">
+          <label class="form-label">Instruction</label>
+          <textarea class="form-textarea" id="taskInstruction" placeholder="Saisissez votre instruction ici" style="flex:1;"></textarea>
+        </div>
+
+        <!-- Left column -->
+        <div class="form-group">
+          <label class="form-label">Propriétaire</label>
+          <div class="select-with-avatar">
+            <div class="mini-avatar" style="background:#e8dfd4;color:#8b7355;">KB</div>
+            <span class="select-name">Kays Bouachik</span>
+          </div>
+        </div>
+
+        <!-- Left column -->
+        <div class="form-group">
+          <label class="form-label">Priorité</label>
+          <select class="form-select" id="taskPriority">
+            <option value="aucun">Aucun</option>
+            <option value="basse">Basse</option>
+            <option value="moyenne">Moyenne</option>
+            <option value="haute">Haute</option>
+          </select>
+        </div>
+
+        <!-- Left column -->
+        <div class="form-group">
+          <label class="form-label">Date et heure d'échéance<span class="required">*</span></label>
+          <input class="form-input" type="datetime-local" id="taskDueDate" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" id="taskModalCancel">Annuler</button>
+        <button class="btn-modal-submit" id="taskModalSubmit">Créer une tâche</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMAIL COMPOSER -->
+  <div class="email-composer" id="emailComposer">
+    <div class="email-composer-header" id="emailComposerHeader">
+      <span>Nouveau message</span>
+      <div class="email-header-actions">
+        <button class="email-header-btn" id="emailMinimize">
+          <span class="material-symbols-outlined">expand_more</span>
+        </button>
+        <button class="email-header-btn" id="emailClose">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+    </div>
+    <div class="email-composer-body">
+      <div class="email-field">
+        <span class="email-field-label">De</span>
+        <div class="email-field-value">
+          <div class="email-chip">
+            <div class="chip-avatar" style="background:#e8dfd4;color:#8b7355;">KB</div>
+            Kays Bouachik
+            <span class="chip-email">(kays@kayros.tech)</span>
+          </div>
+        </div>
+      </div>
+      <div class="email-field">
+        <span class="email-field-label">À</span>
+        <div class="email-field-value">
+          <div class="email-chip" id="emailToChip">
+            <div class="chip-avatar avatar-re" id="emailToAvatar">RE</div>
+            <span id="emailToName">REDOUANE EL FARHAOUI</span>
+            <span class="chip-email" id="emailToAddr">redov.me@gmail.com</span>
+          </div>
+        </div>
+        <span class="email-field-action">Ajouter Cc</span>
+      </div>
+      <div class="email-field">
+        <input type="text" id="emailSubject" placeholder="Objet" />
+      </div>
+      <div class="email-body-area">
+        <button class="email-templates-trigger" id="emailTemplatesBtn">
+          <span class="material-symbols-outlined">auto_awesome</span>
+          Modèles
+        </button>
+        <div class="templates-dropdown" id="templatesDropdown">
+          <div class="templates-dropdown-header">Modèles disponibles</div>
+          <div class="template-item" data-tpl="non-reponse">
+            <div class="template-icon tpl-warning"><span class="material-symbols-outlined">phone_missed</span></div>
+            <div class="template-info">
+              <div class="template-name">Mail de non-réponse</div>
+              <div class="template-desc">Le conseiller n'arrive pas à joindre le prospect, il envoie un mail avec ses disponibilités</div>
+            </div>
+          </div>
+          <div class="template-item" data-tpl="faux-numero">
+            <div class="template-icon tpl-error"><span class="material-symbols-outlined">phone_disabled</span></div>
+            <div class="template-info">
+              <div class="template-name">Faux numéro</div>
+              <div class="template-desc">Le numéro est erroné, le conseiller demande le bon numéro par email</div>
+            </div>
+          </div>
+          <div class="template-item" data-tpl="relance">
+            <div class="template-icon tpl-info"><span class="material-symbols-outlined">forward_to_inbox</span></div>
+            <div class="template-info">
+              <div class="template-name">Relance</div>
+              <div class="template-desc">Dernier mail de rappel après plusieurs tentatives d'appels et mails sans réponse</div>
+            </div>
+          </div>
+        </div>
+        <textarea class="email-textarea" id="emailBody" placeholder="Rédigez votre message ici..."></textarea>
+        <div class="email-signature" id="emailSignature"></div>
+      </div>
+    </div>
+    <div class="email-composer-footer">
+      <div class="email-footer-left">
+        <button class="email-toolbar-btn"><span class="material-symbols-outlined">format_bold</span></button>
+        <button class="email-toolbar-btn"><span class="material-symbols-outlined">format_italic</span></button>
+        <button class="email-toolbar-btn"><span class="material-symbols-outlined">link</span></button>
+        <button class="email-toolbar-btn"><span class="material-symbols-outlined">attach_file</span></button>
+      </div>
+      <div class="email-footer-right">
+        <button class="btn-email-cancel" id="emailCancelBtn">Annuler</button>
+        <button class="btn-email-send" id="emailSendBtn">
+          <span class="material-symbols-outlined">send</span>
+          Envoyer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION STACK -->
+  <div class="notif-stack" id="notifStack"></div>
+
+  <!-- SIMULATION BAR -->
+  <div class="sim-bar">
+    <span class="sim-bar-label">Simuler :</span>
+    <button class="sim-btn sim-task" id="simTask">
+      <span class="material-symbols-outlined">add_task</span>
+      Rappel de tâche
+    </button>
+    <button class="sim-btn sim-call" id="simMissedCall">
+      <span class="material-symbols-outlined">phone_missed</span>
+      Appel manqué entrant
+    </button>
+    <button class="sim-btn sim-call" id="simMissedCall2">
+      <span class="material-symbols-outlined">phone_callback</span>
+      Prospect rappelle
+    </button>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <span class="material-symbols-outlined">check_circle</span>
+    <span id="toastMessage">Tâche créée avec succès</span>
+  </div>
+
+  <script>
+    // ===================== DATA =====================
+    const projects = [
+      { id: 1, initials: 'RE', nom: 'EL FARHAOUI', prenom: 'Redouane', offre: 'SNCA', statut: 'Signé', derniereAction: '', creeLe: '09/03/2026 04:10', conseiller: 'Superviseur SNCA', avatarClass: 'avatar-re', actions: ['lock', 'print', 'edit'], email: 'redov.me@gmail.com', dateNaissance: '01/11/1985', codePostal: '69001', telephone: '0680817101', conjointDdn: '01/11/1995', enfant1Ddn: '01/11/2003' },
+      { id: 2, initials: 'RE', nom: 'EL FARHAOUI', prenom: 'Redouane', offre: 'SNCA', statut: 'Signé', derniereAction: '', creeLe: '09/03/2026 04:06', conseiller: 'Superviseur SNCA', avatarClass: 'avatar-re', actions: ['lock', 'print', 'edit', 'open'], email: 'redov.me@gmail.com', dateNaissance: '01/11/1985', codePostal: '69001', telephone: '0680817101', conjointDdn: '01/11/1995', enfant1Ddn: '01/11/2003' },
+      { id: 3, initials: 'TT', nom: 'TEST BOUABIN', prenom: 'Test Makram', offre: 'SNCA', statut: 'Souscription en cours', derniereAction: '', creeLe: '06/03/2026 12:49', conseiller: 'Superviseur SNCA', avatarClass: 'avatar-tt', actions: ['reprendre', 'lock', 'print', 'edit'], email: 'test@demo.com', dateNaissance: '15/06/1990', codePostal: '75001', telephone: '0612345678', conjointDdn: '', enfant1Ddn: '' },
+      { id: 4, initials: 'RE', nom: 'EL FARHAOUI', prenom: 'Redouane', offre: 'SNCA', statut: 'Sans suite', derniereAction: 'Faux numéro', creeLe: '06/03/2026 12:14', conseiller: 'Superviseur SNCA', avatarClass: 'avatar-re', actions: ['lock', 'lock-active'], email: 'redov.me@gmail.com', dateNaissance: '01/11/1985', codePostal: '69001', telephone: '0680817101', conjointDdn: '01/11/1995', enfant1Ddn: '01/11/2003' },
+      { id: 5, initials: 'DT', nom: 'DEMO', prenom: 'Demo Test', offre: 'SNCA', statut: 'Sans suite', derniereAction: '', creeLe: '06/03/2026 12:01', conseiller: 'Superviseur SNCA', avatarClass: 'avatar-dt', actions: ['lock'], email: 'demo@test.com', dateNaissance: '20/03/1988', codePostal: '13001', telephone: '0698765432', conjointDdn: '', enfant1Ddn: '' },
+      { id: 6, initials: 'DT', nom: 'DEMO', prenom: 'Demo Test', offre: 'SNCA', statut: 'Sans suite', derniereAction: '', creeLe: '06/03/2026 12:07', conseiller: 'Superviseur SNCA', avatarClass: 'avatar-dt', actions: ['lock'], email: 'demo@test.com', dateNaissance: '20/03/1988', codePostal: '13001', telephone: '0698765432', conjointDdn: '', enfant1Ddn: '' },
+      { id: 7, initials: 'RE', nom: 'EL FARHAOUI', prenom: 'Redouane', offre: 'SNCA', statut: 'Sans suite', derniereAction: '', creeLe: '02/03/2026 03:44', conseiller: 'Superviseur SNCA', avatarClass: 'avatar-re', actions: ['lock'], email: 'redov.me@gmail.com', dateNaissance: '01/11/1985', codePostal: '69001', telephone: '0680817101', conjointDdn: '01/11/1995', enfant1Ddn: '01/11/2003' },
+      { id: 8, initials: 'RE', nom: 'EL FARHAOUI', prenom: 'Redouane', offre: 'SNCA', statut: 'Envoyé en gestion', derniereAction: 'Fausse identité', creeLe: '02/03/2026 00:49', conseiller: 'Superviseur SNCA', avatarClass: 'avatar-re', actions: ['lock', 'lock-active', 'print', 'edit', 'open'], email: 'redov.me@gmail.com', dateNaissance: '01/11/1985', codePostal: '69001', telephone: '0680817101', conjointDdn: '01/11/1995', enfant1Ddn: '01/11/2003' },
+      { id: 9, initials: 'RE', nom: 'EL FARHAOUI', prenom: 'Redouane', offre: 'SNCA', statut: 'Signé', derniereAction: '', creeLe: '02/03/2026 00:47', conseiller: 'Superviseur SNCA', avatarClass: 'avatar-re', actions: ['lock', 'print', 'edit', 'open'], email: 'redov.me@gmail.com', dateNaissance: '01/11/1985', codePostal: '69001', telephone: '0680817101', conjointDdn: '01/11/1995', enfant1Ddn: '01/11/2003' },
+      { id: 10, initials: 'RE', nom: 'EL FARHAOUI', prenom: 'Redouane', offre: 'SNCA', statut: 'Envoyé en gestion', derniereAction: '', creeLe: '02/03/2026 00:35', conseiller: 'Superviseur SNCA', avatarClass: 'avatar-re', actions: ['lock', 'print', 'edit', 'open'], email: 'redov.me@gmail.com', dateNaissance: '01/11/1985', codePostal: '69001', telephone: '0680817101', conjointDdn: '01/11/1995', enfant1Ddn: '01/11/2003' },
+    ];
+
+    const statusClasses = {
+      'Signé': 'status-signe',
+      'Souscription en cours': 'status-souscription',
+      'Sans suite': 'status-sans-suite',
+      'Envoyé en gestion': 'status-envoye',
+    };
+
+    const statusIcons = {
+      'Signé': 'check_circle',
+      'Souscription en cours': 'pending',
+      'Sans suite': 'cancel',
+      'Envoyé en gestion': 'send',
+    };
+
+    const actionIcons = {
+      'lock': { icon: 'lock', cls: '' },
+      'lock-active': { icon: 'lock', cls: 'lock-active' },
+      'print': { icon: 'print', cls: '' },
+      'edit': { icon: 'edit', cls: '' },
+      'open': { icon: 'open_in_new', cls: '' },
+      'reprendre': null,
+    };
+
+    // ===================== RENDER TABLE =====================
+    function renderTable() {
+      const tbody = document.getElementById('projectsBody');
+      tbody.innerHTML = '';
+
+      projects.forEach((p, idx) => {
+        const tr = document.createElement('tr');
+
+        let actionsHtml = '';
+        p.actions.forEach(a => {
+          if (a === 'reprendre') {
+            actionsHtml += '<button class="btn-reprendre">Reprendre la souscription</button>';
+          } else {
+            const ai = actionIcons[a];
+            actionsHtml += `<button class="action-btn ${ai.cls}"><span class="material-symbols-outlined">${ai.icon}</span></button>`;
+          }
+        });
+
+        tr.innerHTML = `
+          <td></td>
+          <td>
+            <div class="client-cell">
+              <div class="client-avatar ${p.avatarClass}">${p.initials}</div>
+              <span class="client-name" data-index="${idx}">${p.prenom.toUpperCase()} ${p.nom}</span>
+            </div>
+          </td>
+          <td><span class="offre-badge">${p.offre}</span></td>
+          <td><span class="status-badge ${statusClasses[p.statut]}"><span class="material-symbols-outlined">${statusIcons[p.statut]}</span> ${p.statut}</span></td>
+          <td><span class="derniere-action">${p.derniereAction}</span></td>
+          <td>${p.creeLe}</td>
+          <td>
+            <div class="conseiller-cell">
+              <span class="conseiller-select">${p.conseiller}</span>
+            </div>
+          </td>
+          <td><div class="actions-cell">${actionsHtml}</div></td>
+        `;
+
+        tbody.appendChild(tr);
+      });
+
+      document.querySelectorAll('.client-name').forEach(el => {
+        el.addEventListener('click', () => {
+          const idx = parseInt(el.dataset.index);
+          openDrawer(idx);
+        });
+      });
+    }
+
+    // ===================== PAGINATION =====================
+    function renderPagination() {
+      const container = document.getElementById('pagination');
+      const totalPages = 6;
+      const currentPage = 1;
+
+      let html = '<button class="nav-arrow"><span class="material-symbols-outlined">chevron_left</span></button>';
+      for (let i = 1; i <= totalPages; i++) {
+        html += `<button class="${i === currentPage ? 'active' : ''}">${i}</button>`;
+      }
+      html += '<button class="nav-arrow"><span class="material-symbols-outlined">chevron_right</span></button>';
+      container.innerHTML = html;
+    }
+
+    // ===================== DRAWER =====================
+    let currentDrawerIndex = 0;
+
+    function openDrawer(idx) {
+      currentDrawerIndex = idx;
+      const drawer = document.getElementById('contactDrawer');
+      const overlay = document.getElementById('drawerOverlay');
+
+      updateDrawerContent(idx);
+
+      drawer.classList.add('open');
+      overlay.classList.add('open');
+    }
+
+    function closeDrawer() {
+      document.getElementById('contactDrawer').classList.remove('open');
+      document.getElementById('drawerOverlay').classList.remove('open');
+    }
+
+    function updateActivityCount(p) {
+      const acts = getActivities(p);
+      const tab = document.querySelector('.drawer-tab[data-tab="activites"]');
+      tab.textContent = `Activités${acts.length > 0 ? ' (' + acts.length + ')' : ''}`;
+    }
+
+    function updateDrawerContent(idx) {
+      const p = projects[idx];
+      document.getElementById('drawerAvatar').textContent = p.initials;
+      document.getElementById('drawerAvatar').className = 'drawer-avatar ' + p.avatarClass;
+      document.getElementById('drawerFullName').textContent = `${p.prenom} ${p.nom}`;
+
+      const projectCount = projects.filter(pp => pp.nom === p.nom && pp.prenom === p.prenom).length;
+      document.querySelectorAll('.drawer-tab')[1].textContent = `Projets (${projectCount})`;
+      updateActivityCount(p);
+      updateQualificationBtn(p);
+
+      switchDrawerTab(currentDrawerTab);
+    }
+
+    // Drawer event listeners
+    document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+    document.getElementById('drawerOverlay').addEventListener('click', closeDrawer);
+
+    document.getElementById('drawerPrev').addEventListener('click', () => {
+      if (currentDrawerIndex > 0) {
+        currentDrawerIndex--;
+        updateDrawerContent(currentDrawerIndex);
+      }
+    });
+
+    document.getElementById('drawerNext').addEventListener('click', () => {
+      if (currentDrawerIndex < projects.length - 1) {
+        currentDrawerIndex++;
+        updateDrawerContent(currentDrawerIndex);
+      }
+    });
+
+    // ===================== ACTIVITIES =====================
+    const activitiesStore = {};
+
+    function getContactKey(p) {
+      return `${p.nom}_${p.prenom}`;
+    }
+
+    function getActivities(p) {
+      const key = getContactKey(p);
+      if (!activitiesStore[key]) {
+        activitiesStore[key] = generateAircallHistory(p);
+      }
+      return activitiesStore[key];
+    }
+
+    function addActivity(p, activity) {
+      const key = getContactKey(p);
+      if (!activitiesStore[key]) activitiesStore[key] = generateAircallHistory(p);
+      activitiesStore[key].unshift(activity);
+    }
+
+    function generateAircallHistory(p) {
+      const callStatuses = ['answered', 'missed', 'voicemail'];
+      const history = [];
+
+      if (p.nom === 'EL FARHAOUI') {
+        history.push(
+          { type: 'status', date: new Date('2026-03-09T16:40:00'), value: 'Envoyé en gestion', from: 'Signé', user: 'Kays Bouachik' },
+          { type: 'call', date: new Date('2026-03-09T16:32:00'), status: 'answered', duration: 187, direction: 'outbound', user: 'Kays Bouachik', number: p.telephone, aircallId: 'ac_8f3a21' },
+          { type: 'status', date: new Date('2026-03-09T09:00:00'), value: 'Signé', from: 'Demande de signature électronique', user: 'Kays Bouachik' },
+          { type: 'call', date: new Date('2026-03-08T10:15:00'), status: 'missed', duration: 0, direction: 'outbound', user: 'Kays Bouachik', number: p.telephone, aircallId: 'ac_7e2b19' },
+          { type: 'qualification', date: new Date('2026-03-07T15:00:00'), value: 'NRP/Répondeur/Occupé', from: null, user: 'Kays Bouachik' },
+          { type: 'call', date: new Date('2026-03-07T14:45:00'), status: 'voicemail', duration: 22, direction: 'outbound', user: 'Kays Bouachik', number: p.telephone, aircallId: 'ac_6d1c08' },
+          { type: 'email', date: new Date('2026-03-06T09:30:00'), subject: 'Vos disponibilités pour votre rendez-vous', to: p.email, user: 'Kays Bouachik', template: 'Mail de non-réponse' },
+          { type: 'status', date: new Date('2026-03-05T14:00:00'), value: 'Demande de signature électronique', from: 'Devis envoyé', user: 'Kays Bouachik' },
+          { type: 'call', date: new Date('2026-03-05T11:20:00'), status: 'missed', duration: 0, direction: 'outbound', user: 'Kays Bouachik', number: p.telephone, aircallId: 'ac_5c0a97' },
+          { type: 'status', date: new Date('2026-03-04T09:10:00'), value: 'Devis envoyé', from: 'Souscription en cours', user: 'Kays Bouachik' },
+          { type: 'call', date: new Date('2026-03-04T08:50:00'), status: 'answered', duration: 423, direction: 'inbound', user: 'Kays Bouachik', number: p.telephone, aircallId: 'ac_4b9986' },
+        );
+      } else if (p.nom === 'DEMO') {
+        history.push(
+          { type: 'qualification', date: new Date('2026-03-06T15:15:00'), value: 'Faux numéro', from: null, user: 'Kays Bouachik' },
+          { type: 'call', date: new Date('2026-03-06T15:10:00'), status: 'missed', duration: 0, direction: 'outbound', user: 'Kays Bouachik', number: p.telephone, aircallId: 'ac_3a8875' },
+          { type: 'call', date: new Date('2026-03-05T09:40:00'), status: 'missed', duration: 0, direction: 'outbound', user: 'Kays Bouachik', number: p.telephone, aircallId: 'ac_297764' },
+        );
+      } else {
+        history.push(
+          { type: 'status', date: new Date('2026-03-06T11:30:00'), value: 'Souscription en cours', from: null, user: 'Kays Bouachik' },
+          { type: 'call', date: new Date('2026-03-06T11:00:00'), status: 'answered', duration: 312, direction: 'outbound', user: 'Kays Bouachik', number: p.telephone, aircallId: 'ac_187653' },
+        );
+      }
+
+      return history;
+    }
+
+    function formatDuration(sec) {
+      if (!sec) return '0s';
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return m > 0 ? `${m}min ${s}s` : `${s}s`;
+    }
+
+    function formatActivityDate(d) {
+      const now = new Date();
+      const diff = now - d;
+      const mins = Math.floor(diff / 60000);
+      if (mins < 1) return "À l'instant";
+      if (mins < 60) return `Il y a ${mins}min`;
+      const hours = Math.floor(mins / 60);
+      if (hours < 24) return `Il y a ${hours}h`;
+      const day = d.getDate().toString().padStart(2, '0');
+      const month = (d.getMonth() + 1).toString().padStart(2, '0');
+      const h = d.getHours().toString().padStart(2, '0');
+      const mi = d.getMinutes().toString().padStart(2, '0');
+      return `${day}/${month}/${d.getFullYear()} ${h}:${mi}`;
+    }
+
+    function callStatusLabel(status) {
+      const labels = { answered: 'Répondu', missed: 'Manqué', voicemail: 'Messagerie' };
+      return labels[status] || status;
+    }
+
+    function callDirectionLabel(dir) {
+      return dir === 'inbound' ? 'Entrant' : 'Sortant';
+    }
+
+    function renderActivities(p, filter = 'all') {
+      const activities = getActivities(p);
+      const filtered = filter === 'all' ? activities : activities.filter(a => a.type === filter);
+
+      const body = document.getElementById('drawerBody');
+      let html = `
+        <div class="activity-filters">
+          <button class="activity-filter-btn ${filter === 'all' ? 'active' : ''}" data-filter="all">Tout</button>
+          <button class="activity-filter-btn ${filter === 'email' ? 'active' : ''}" data-filter="email">Emails</button>
+          <button class="activity-filter-btn ${filter === 'call' ? 'active' : ''}" data-filter="call">Appels</button>
+          <button class="activity-filter-btn ${filter === 'qualification' ? 'active' : ''}" data-filter="qualification">Qualifications</button>
+          <button class="activity-filter-btn ${filter === 'status' ? 'active' : ''}" data-filter="status">Statuts</button>
+        </div>
+      `;
+
+      if (filtered.length === 0) {
+        html += `
+          <div class="activity-empty">
+            <span class="material-symbols-outlined">history</span>
+            <p>Aucune activité</p>
+          </div>`;
+      } else {
+        html += '<div class="activity-timeline">';
+        filtered.forEach(a => {
+          if (a.type === 'email') {
+            html += `
+              <div class="activity-item">
+                <div class="activity-dot dot-email"><span class="material-symbols-outlined">mail</span></div>
+                <div class="activity-card">
+                  <div class="activity-card-header">
+                    <div class="activity-type">Email envoyé <span class="activity-badge badge-email">Email</span></div>
+                    <span class="activity-time">${formatActivityDate(a.date)}</span>
+                  </div>
+                  <div class="activity-detail">
+                    <strong>Objet :</strong> ${a.subject}<br>
+                    <strong>À :</strong> ${a.to}
+                    ${a.template ? `<br><strong>Modèle :</strong> ${a.template}` : ''}
+                  </div>
+                  <div class="activity-meta">
+                    <span class="activity-meta-item"><span class="material-symbols-outlined">person</span> ${a.user}</span>
+                  </div>
+                </div>
+              </div>`;
+          } else if (a.type === 'call') {
+            const dotCls = a.status === 'answered' ? 'dot-call-answered' : a.status === 'missed' ? 'dot-call-missed' : 'dot-call-voicemail';
+            const icon = a.status === 'answered' ? 'call' : a.status === 'missed' ? 'call_missed' : 'voicemail';
+            html += `
+              <div class="activity-item">
+                <div class="activity-dot ${dotCls}"><span class="material-symbols-outlined">${icon}</span></div>
+                <div class="activity-card">
+                  <div class="activity-card-header">
+                    <div class="activity-type">Appel ${callStatusLabel(a.status).toLowerCase()} <span class="activity-badge badge-aircall">Aircall</span></div>
+                    <span class="activity-time">${formatActivityDate(a.date)}</span>
+                  </div>
+                  <div class="activity-detail">
+                    <strong>${callDirectionLabel(a.direction)}</strong> · ${a.number}
+                    ${a.duration > 0 ? ` · Durée : ${formatDuration(a.duration)}` : ''}
+                  </div>
+                  <div class="activity-meta">
+                    <span class="activity-meta-item"><span class="material-symbols-outlined">person</span> ${a.user}</span>
+                    ${a.status === 'voicemail' ? '<span class="activity-meta-item clickable"><span class="material-symbols-outlined">play_circle</span> Écouter</span>' : ''}
+                    ${a.status === 'answered' && a.duration > 60 ? '<span class="activity-meta-item clickable"><span class="material-symbols-outlined">play_circle</span> Écouter</span>' : ''}
+                    <span class="activity-meta-item"><span class="material-symbols-outlined">tag</span> ${a.aircallId}</span>
+                  </div>
+                </div>
+              </div>`;
+          } else if (a.type === 'qualification') {
+            html += `
+              <div class="activity-item">
+                <div class="activity-dot dot-qualification"><span class="material-symbols-outlined">label</span></div>
+                <div class="activity-card">
+                  <div class="activity-card-header">
+                    <div class="activity-type">Qualification <span class="activity-badge badge-qualification">Qualif.</span></div>
+                    <span class="activity-time">${formatActivityDate(a.date)}</span>
+                  </div>
+                  <div class="activity-detail">
+                    ${a.from ? `<strong>${a.from}</strong> → ` : ''}<strong>${a.value}</strong>
+                  </div>
+                  <div class="activity-meta">
+                    <span class="activity-meta-item"><span class="material-symbols-outlined">person</span> ${a.user}</span>
+                  </div>
+                </div>
+              </div>`;
+          } else if (a.type === 'status') {
+            html += `
+              <div class="activity-item">
+                <div class="activity-dot dot-status"><span class="material-symbols-outlined">swap_horiz</span></div>
+                <div class="activity-card">
+                  <div class="activity-card-header">
+                    <div class="activity-type">Changement de statut <span class="activity-badge badge-status">Statut</span></div>
+                    <span class="activity-time">${formatActivityDate(a.date)}</span>
+                  </div>
+                  <div class="activity-detail">
+                    ${a.from ? `<strong>${a.from}</strong> → ` : ''}<strong>${a.value}</strong>
+                  </div>
+                  <div class="activity-meta">
+                    <span class="activity-meta-item"><span class="material-symbols-outlined">person</span> ${a.user}</span>
+                  </div>
+                </div>
+              </div>`;
+          }
+        });
+        html += '</div>';
+      }
+
+      body.innerHTML = html;
+
+      body.querySelectorAll('.activity-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          renderActivities(p, btn.dataset.filter);
+        });
+      });
+    }
+
+    let currentDrawerTab = 'informations';
+
+    function switchDrawerTab(tabName) {
+      currentDrawerTab = tabName;
+      document.querySelectorAll('.drawer-tab').forEach(t => t.classList.remove('active'));
+      document.querySelector(`.drawer-tab[data-tab="${tabName}"]`).classList.add('active');
+
+      const p = projects[currentDrawerIndex];
+      if (tabName === 'informations') {
+        renderInformationsTab(p);
+      } else if (tabName === 'activites') {
+        renderActivities(p);
+      } else {
+        document.getElementById('drawerBody').innerHTML = `
+          <div class="activity-empty">
+            <span class="material-symbols-outlined">${tabName === 'projets' ? 'folder_open' : 'sticky_note_2'}</span>
+            <p>Contenu ${tabName} à venir</p>
+          </div>`;
+      }
+    }
+
+    function renderInformationsTab(p) {
+      document.getElementById('drawerBody').innerHTML = `
+        <div class="section-block">
+          <div class="section-header">
+            <span class="section-title">Adhérent(s)</span>
+            <div class="section-check"><span class="material-symbols-outlined">check</span></div>
+          </div>
+          <div class="info-row"><div class="info-label">Nom</div><div class="info-value">${p.nom}</div></div>
+          <div class="info-row"><div class="info-label">Prénom</div><div class="info-value">${p.prenom}</div></div>
+          <div class="info-row"><div class="info-label">Date de naissance</div><div class="info-value">${p.dateNaissance}</div></div>
+          <div class="info-row"><div class="info-label">Email</div><div class="info-value">${p.email} <span class="modifier-link">Modifier</span></div></div>
+          <div class="info-row"><div class="info-label">Code postal</div><div class="info-value">${p.codePostal}</div></div>
+          <div class="info-row"><div class="info-label">Téléphone</div><div class="info-value">${p.telephone}</div></div>
+        </div>
+        <div class="section-block">
+          <div class="section-header">
+            <span class="section-title">Conjoint(e)</span>
+            <div class="section-check"><span class="material-symbols-outlined">check</span></div>
+          </div>
+          ${p.conjointDdn ? `<div class="info-row"><div class="info-label">Date de naissance du conjoint</div><div class="info-value">${p.conjointDdn}</div></div>` : '<div class="info-row"><div class="info-value" style="color:var(--text-light); font-style:italic;">Non renseigné</div></div>'}
+        </div>
+        <div class="section-block">
+          <div class="section-header">
+            <span class="section-title">Enfant(s)</span>
+            <div class="section-check"><span class="material-symbols-outlined">check</span></div>
+          </div>
+          ${p.enfant1Ddn ? `<div class="info-row"><div class="info-label">Date de naissance Enfant 1</div><div class="info-value">${p.enfant1Ddn}</div></div>` : '<div class="info-row"><div class="info-value" style="color:var(--text-light); font-style:italic;">Non renseigné</div></div>'}
+        </div>
+      `;
+    }
+
+    // Drawer tabs
+    document.querySelectorAll('.drawer-tab').forEach(tab => {
+      tab.addEventListener('click', () => switchDrawerTab(tab.dataset.tab));
+    });
+
+    // Call CTA
+    document.querySelector('.cta-icon[data-action="call"]').addEventListener('click', () => {
+      const p = projects[currentDrawerIndex];
+      const statuses = ['answered', 'missed', 'voicemail'];
+      const status = statuses[Math.floor(Math.random() * statuses.length)];
+      const duration = status === 'answered' ? 30 + Math.floor(Math.random() * 300) : status === 'voicemail' ? 10 + Math.floor(Math.random() * 20) : 0;
+
+      addActivity(p, {
+        type: 'call',
+        date: new Date(),
+        status,
+        duration,
+        direction: 'outbound',
+        user: 'Kays Bouachik',
+        number: p.telephone,
+        aircallId: 'ac_' + Math.random().toString(36).substr(2, 6),
+      });
+
+      showToast(`Appel ${callStatusLabel(status).toLowerCase()} · ${p.telephone}`);
+
+      if (currentDrawerTab === 'activites') {
+        renderActivities(p);
+      }
+      updateActivityCount(p);
+    });
+
+    // ===================== QUALIFICATION DROPDOWN =====================
+    const contactQualifications = {};
+
+    function getContactQualification(p) {
+      const key = getContactKey(p);
+      return contactQualifications[key] || null;
+    }
+
+    function updateQualificationBtn(p) {
+      const qual = getContactQualification(p);
+      const label = document.getElementById('qualificationLabel');
+      label.textContent = qual || 'Sélectionner';
+    }
+
+    document.getElementById('qualificationBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const dropdown = document.getElementById('qualificationDropdown');
+      const btn = document.getElementById('qualificationBtn');
+      const isOpen = dropdown.classList.contains('open');
+
+      dropdown.classList.toggle('open');
+      btn.classList.toggle('open');
+
+      if (!isOpen) {
+        const p = projects[currentDrawerIndex];
+        const currentQual = getContactQualification(p);
+        dropdown.querySelectorAll('.qual-item').forEach(item => {
+          item.classList.toggle('active', item.dataset.qual === currentQual);
+        });
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      const dropdown = document.getElementById('qualificationDropdown');
+      const btn = document.getElementById('qualificationBtn');
+      if (!dropdown.contains(e.target) && !btn.contains(e.target)) {
+        dropdown.classList.remove('open');
+        btn.classList.remove('open');
+      }
+    });
+
+    document.querySelectorAll('.qual-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const p = projects[currentDrawerIndex];
+        const key = getContactKey(p);
+        const oldQual = contactQualifications[key] || null;
+        const newQual = item.dataset.qual;
+        const isStatus = item.dataset.status === 'true';
+
+        contactQualifications[key] = newQual;
+
+        addActivity(p, {
+          type: isStatus ? 'status' : 'qualification',
+          date: new Date(),
+          value: newQual,
+          from: oldQual,
+          user: 'Kays Bouachik',
+        });
+
+        updateQualificationBtn(p);
+
+        document.getElementById('qualificationDropdown').classList.remove('open');
+        document.getElementById('qualificationBtn').classList.remove('open');
+
+        showToast(isStatus ? `Statut → ${newQual}` : `Qualifié : ${newQual}`);
+
+        if (currentDrawerTab === 'activites') {
+          renderActivities(p);
+        }
+        updateActivityCount(p);
+      });
+    });
+
+    // ===================== TASK MODAL =====================
+    function openTaskModal() {
+      const p = projects[currentDrawerIndex];
+      document.getElementById('taskContactAvatar').textContent = p.initials;
+      document.getElementById('taskContactAvatar').className = 'mini-avatar ' + p.avatarClass;
+      document.getElementById('taskContactName').textContent = `${p.prenom.toUpperCase()} ${p.nom}`;
+
+      const now = new Date();
+      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      document.getElementById('taskDueDate').value = now.toISOString().slice(0, 16);
+
+      document.getElementById('taskTitle').value = '';
+      document.getElementById('taskInstruction').value = '';
+      document.getElementById('taskPriority').value = 'aucun';
+      document.getElementById('taskType').value = 'manuelle';
+
+      document.getElementById('taskModalOverlay').classList.add('open');
+      setTimeout(() => document.getElementById('taskTitle').focus(), 250);
+    }
+
+    function closeTaskModal() {
+      document.getElementById('taskModalOverlay').classList.remove('open');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    document.getElementById('btnCreateTask').addEventListener('click', openTaskModal);
+    document.getElementById('taskModalClose').addEventListener('click', closeTaskModal);
+    document.getElementById('taskModalCancel').addEventListener('click', closeTaskModal);
+
+    document.getElementById('taskModalOverlay').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeTaskModal();
+    });
+
+    document.getElementById('taskModalSubmit').addEventListener('click', () => {
+      const title = document.getElementById('taskTitle').value.trim();
+      const dueDate = document.getElementById('taskDueDate').value;
+
+      if (!title) {
+        document.getElementById('taskTitle').focus();
+        document.getElementById('taskTitle').style.borderColor = 'var(--red)';
+        setTimeout(() => document.getElementById('taskTitle').style.borderColor = '', 2000);
+        return;
+      }
+      if (!dueDate) {
+        document.getElementById('taskDueDate').focus();
+        document.getElementById('taskDueDate').style.borderColor = 'var(--red)';
+        setTimeout(() => document.getElementById('taskDueDate').style.borderColor = '', 2000);
+        return;
+      }
+
+      const p = projects[currentDrawerIndex];
+      closeTaskModal();
+      showToast(`Tâche "${title}" créée pour ${p.prenom} ${p.nom}`);
+    });
+
+    // ===================== EMAIL COMPOSER =====================
+    const conseillerInfo = {
+      prenom: 'Kays',
+      nom: 'Bouachik',
+      email: 'kays@kayros.tech',
+      telephone: '04 27 85 27 87',
+    };
+
+    const emailTemplates = {
+      'non-reponse': {
+        objet: 'Vos disponibilités pour votre rendez-vous',
+        corps: (p) => `Bonjour ${p.prenom},\n\nVous avez souhaité recevoir plus d'informations sur la complémentaire santé Ma Mutuelle Région Auvergne Rhône-Alpes Agents Territoriaux.\n\nJ'ai tenté de vous contacter par téléphone à plusieurs reprises.\n\nSi vous êtes intéressé, n'hésitez pas à me recontacter au ${conseillerInfo.telephone} ou par email à l'adresse contact@milis.fr.\n\nMerci de votre confiance et à bientôt.`,
+      },
+      'faux-numero': {
+        objet: 'Numéro de téléphone erroné',
+        corps: (p) => `Bonjour ${p.prenom},\n\nVous avez eu la bonté de nous transmettre vos informations concernant la complémentaire santé Ma Mutuelle Région Auvergne Rhône-Alpes Agents Territoriaux.\n\nJe souhaitais vous accompagner dans ce projet et vous aider à trouver la solution la plus adaptée à vos besoins.\n\nLe numéro que vous nous avez communiqué sur votre devis est erroné.\n\nJe vous invite à nous indiquer le bon numéro de téléphone, nous sommes disponibles pour échanger ensemble et trouver une solution adaptée à vos besoins.\n\nJe reste à votre disposition soit par téléphone au ${conseillerInfo.telephone} ou par email à l'adresse contact@milis.fr.\n\nMerci de votre confiance et à bientôt.`,
+      },
+      'relance': {
+        objet: `Avez-vous renoncé à votre contrat Ma Mutuelle Région Rhône-Alpes Agents Territoriaux ?`,
+        corps: (p) => `Bonjour ${p.prenom},\n\nÀ la suite de votre recherche concernant une mutuelle santé, je vous ai conseillé et communiqué un tarif personnalisé pour le contrat santé Ma Mutuelle Région Auvergne Rhône-Alpes Agents Territoriaux.\n\nJe suis toujours à votre disposition.\n\nAvez-vous trouvé un autre produit ?\nAvez-vous bien reçu le devis correspondant à votre demande ?\nSouhaitez-vous un complément d'information ?\n\nJe vous invite à nous contacter par téléphone au ${conseillerInfo.telephone} ou par email à l'adresse contact@milis.fr afin que nous puissions échanger ensemble sur vos besoins.\n\nJe reste à votre disposition pour vous accompagner dans votre recherche.\n\nMerci de votre confiance et à bientôt.`,
+      },
+    };
+
+    function getSignatureHtml() {
+      return `Votre conseiller MILIS<br><strong class="sig-name">${conseillerInfo.prenom} ${conseillerInfo.nom}</strong><br>${conseillerInfo.telephone}`;
+    }
+
+    function openEmailComposer() {
+      const p = projects[currentDrawerIndex];
+      const composer = document.getElementById('emailComposer');
+
+      document.getElementById('emailToAvatar').textContent = p.initials;
+      document.getElementById('emailToAvatar').className = 'chip-avatar ' + p.avatarClass;
+      document.getElementById('emailToName').textContent = `${p.prenom.toUpperCase()} ${p.nom}`;
+      document.getElementById('emailToAddr').textContent = p.email;
+      document.getElementById('emailSubject').value = '';
+      document.getElementById('emailBody').value = '';
+      document.getElementById('emailSignature').innerHTML = getSignatureHtml();
+      document.getElementById('templatesDropdown').classList.remove('open');
+      selectedTemplateName = null;
+
+      composer.classList.remove('minimized');
+      composer.classList.add('open');
+    }
+
+    function closeEmailComposer() {
+      const composer = document.getElementById('emailComposer');
+      composer.classList.remove('open', 'minimized');
+    }
+
+    function toggleMinimizeEmail() {
+      const composer = document.getElementById('emailComposer');
+      composer.classList.toggle('minimized');
+    }
+
+    document.querySelector('.cta-icon[data-action="email"]').addEventListener('click', openEmailComposer);
+    document.getElementById('emailClose').addEventListener('click', closeEmailComposer);
+    document.getElementById('emailCancelBtn').addEventListener('click', closeEmailComposer);
+
+    document.getElementById('emailMinimize').addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleMinimizeEmail();
+    });
+
+    document.getElementById('emailComposerHeader').addEventListener('click', () => {
+      const composer = document.getElementById('emailComposer');
+      if (composer.classList.contains('minimized')) {
+        composer.classList.remove('minimized');
+      }
+    });
+
+    // Templates dropdown
+    document.getElementById('emailTemplatesBtn').addEventListener('click', () => {
+      document.getElementById('templatesDropdown').classList.toggle('open');
+    });
+
+    let selectedTemplateName = null;
+
+    const templateNames = {
+      'non-reponse': 'Mail de non-réponse',
+      'faux-numero': 'Faux numéro',
+      'relance': 'Relance',
+    };
+
+    document.querySelectorAll('.template-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const tplKey = item.dataset.tpl;
+        const tpl = emailTemplates[tplKey];
+        const p = projects[currentDrawerIndex];
+
+        document.getElementById('emailSubject').value = tpl.objet;
+        document.getElementById('emailBody').value = tpl.corps(p);
+        selectedTemplateName = templateNames[tplKey];
+        document.getElementById('templatesDropdown').classList.remove('open');
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      const dropdown = document.getElementById('templatesDropdown');
+      const trigger = document.getElementById('emailTemplatesBtn');
+      if (dropdown.classList.contains('open') && !dropdown.contains(e.target) && e.target !== trigger && !trigger.contains(e.target)) {
+        dropdown.classList.remove('open');
+      }
+    });
+
+    document.getElementById('emailSendBtn').addEventListener('click', () => {
+      const subject = document.getElementById('emailSubject').value.trim();
+      const bodyText = document.getElementById('emailBody').value.trim();
+      const p = projects[currentDrawerIndex];
+
+      if (!subject) {
+        document.getElementById('emailSubject').focus();
+        document.getElementById('emailSubject').style.background = '#fef2f2';
+        setTimeout(() => document.getElementById('emailSubject').style.background = '', 2000);
+        return;
+      }
+
+      addActivity(p, {
+        type: 'email',
+        date: new Date(),
+        subject: subject,
+        to: p.email,
+        user: 'Kays Bouachik',
+        template: selectedTemplateName,
+      });
+      selectedTemplateName = null;
+
+      closeEmailComposer();
+      showToast(`Email envoyé à ${p.prenom} ${p.nom}`);
+
+      if (currentDrawerTab === 'activites') {
+        renderActivities(p);
+      }
+      updateActivityCount(p);
+    });
+
+    // Keyboard: Escape closes email composer, then modal, then drawer
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        const emailOpen = document.getElementById('emailComposer').classList.contains('open');
+        const modalOpen = document.getElementById('taskModalOverlay').classList.contains('open');
+
+        if (emailOpen) {
+          closeEmailComposer();
+        } else if (modalOpen) {
+          closeTaskModal();
+        } else {
+          closeDrawer();
+        }
+      }
+    });
+
+    // ===================== NOTIFICATIONS =====================
+    let notifCount = 0;
+    const notifHistory = [];
+
+    function seedNotifications() {
+      const seeds = [
+        { type: 'task', title: 'Rappel de tâche', body: '<strong>Relancer pour signature du contrat</strong><br>Prospect : Redouane EL FARHAOUI', contactIdx: 0, date: new Date('2026-03-10T09:00:00'), read: false },
+        { type: 'call', title: 'Le prospect a rappelé !', body: '<strong>Redouane EL FARHAOUI</strong> a essayé de vous joindre<br>0680817101 · Appel entrant manqué', contactIdx: 0, date: new Date('2026-03-09T17:45:00'), read: false },
+        { type: 'task', title: 'Rappel de tâche', body: '<strong>Rappeler le prospect</strong><br>Prospect : Demo Test DEMO', contactIdx: 4, date: new Date('2026-03-09T14:30:00'), read: false },
+        { type: 'call', title: 'Appel manqué', body: '<strong>Test Makram TEST BOUABIN</strong> n\'a pas répondu<br>0612345678', contactIdx: 2, date: new Date('2026-03-09T11:15:00'), read: true },
+        { type: 'task', title: 'Rappel de tâche', body: '<strong>Envoyer le devis complémentaire</strong><br>Prospect : Redouane EL FARHAOUI', contactIdx: 0, date: new Date('2026-03-08T16:00:00'), read: true },
+        { type: 'call', title: 'Le prospect a rappelé !', body: '<strong>Demo Test DEMO</strong> a essayé de vous joindre<br>0698765432 · Appel entrant manqué', contactIdx: 4, date: new Date('2026-03-08T10:20:00'), read: true },
+        { type: 'task', title: 'Rappel de tâche', body: '<strong>Finaliser le dossier</strong><br>Prospect : Redouane EL FARHAOUI', contactIdx: 0, date: new Date('2026-03-07T09:30:00'), read: true },
+        { type: 'call', title: 'Appel manqué', body: '<strong>Redouane EL FARHAOUI</strong> n\'a pas répondu<br>0680817101', contactIdx: 0, date: new Date('2026-03-06T15:10:00'), read: true },
+      ];
+      seeds.forEach(s => notifHistory.push(s));
+      notifCount = notifHistory.filter(n => !n.read).length;
+    }
+    seedNotifications();
+
+    function updateNavBadge() {
+      const badge = document.getElementById('navBadge');
+      notifCount = notifHistory.filter(n => !n.read).length;
+      if (notifCount > 0) {
+        badge.textContent = notifCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function pushNotification(opts) {
+      notifHistory.unshift({
+        type: opts.type,
+        title: opts.title,
+        body: opts.body,
+        contactIdx: opts.contactIdx ?? null,
+        date: new Date(),
+        read: false,
+      });
+      updateNavBadge();
+
+      const currentPage = document.getElementById('pageNotifications');
+      if (currentPage && currentPage.classList.contains('active')) {
+        renderNotificationsPage();
+      }
+
+      const stack = document.getElementById('notifStack');
+      const el = document.createElement('div');
+      el.className = `notif-banner ${opts.type === 'task' ? 'notif-task' : 'notif-call'}`;
+
+      const iconClass = opts.type === 'task' ? 'icon-task' : 'icon-call';
+      const icon = opts.type === 'task' ? 'task_alt' : 'phone_callback';
+      const tagClass = opts.type === 'task' ? 'tag-task' : 'tag-call';
+      const tagLabel = opts.type === 'task' ? 'Tâche' : 'Aircall';
+
+      el.innerHTML = `
+        <div class="notif-icon ${iconClass}"><span class="material-symbols-outlined">${icon}</span></div>
+        <div class="notif-content">
+          <div class="notif-title">${opts.title} <span class="notif-tag ${tagClass}">${tagLabel}</span></div>
+          <div class="notif-body">${opts.body}</div>
+          <div class="notif-time">À l'instant</div>
+          <div class="notif-actions">
+            <button class="notif-action-btn primary">${opts.actionLabel || 'Voir'}</button>
+            <button class="notif-action-btn secondary">Ignorer</button>
+          </div>
+        </div>
+        <button class="notif-dismiss"><span class="material-symbols-outlined">close</span></button>
+      `;
+
+      stack.prepend(el);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => el.classList.add('show'));
+      });
+
+      function dismiss() {
+        el.classList.add('exit');
+        el.classList.remove('show');
+        setTimeout(() => el.remove(), 400);
+      }
+
+      el.querySelector('.notif-dismiss').addEventListener('click', (e) => {
+        e.stopPropagation();
+        dismiss();
+      });
+
+      el.querySelector('.notif-action-btn.secondary').addEventListener('click', (e) => {
+        e.stopPropagation();
+        dismiss();
+      });
+
+      el.querySelector('.notif-action-btn.primary').addEventListener('click', (e) => {
+        e.stopPropagation();
+        dismiss();
+        if (opts.onAction) opts.onAction();
+      });
+
+      setTimeout(dismiss, 8000);
+    }
+
+    // Simulation: task reminder
+    document.getElementById('simTask').addEventListener('click', () => {
+      const taskProspects = [
+        { prenom: 'Redouane', nom: 'EL FARHAOUI', task: 'Relancer pour signature du contrat', echeance: '10/03/2026 14:00', idx: 0 },
+        { prenom: 'Demo Test', nom: 'DEMO', task: 'Rappeler le prospect', echeance: '10/03/2026 15:30', idx: 4 },
+        { prenom: 'Test Makram', nom: 'TEST BOUABIN', task: 'Envoyer le devis complémentaire', echeance: '10/03/2026 16:00', idx: 2 },
+      ];
+      const tp = taskProspects[Math.floor(Math.random() * taskProspects.length)];
+
+      pushNotification({
+        type: 'task',
+        title: 'Rappel de tâche',
+        body: `<strong>${tp.task}</strong><br>Prospect : ${tp.prenom} ${tp.nom}<br>Échéance : ${tp.echeance}`,
+        actionLabel: 'Ouvrir la fiche',
+        contactIdx: tp.idx,
+        onAction: () => openDrawer(tp.idx),
+      });
+    });
+
+    // Simulation: missed call (outbound)
+    document.getElementById('simMissedCall').addEventListener('click', () => {
+      const p = projects[Math.floor(Math.random() * projects.length)];
+      const idx = projects.indexOf(p);
+
+      addActivity(p, {
+        type: 'call',
+        date: new Date(),
+        status: 'missed',
+        duration: 0,
+        direction: 'outbound',
+        user: 'Kays Bouachik',
+        number: p.telephone,
+        aircallId: 'ac_' + Math.random().toString(36).substr(2, 6),
+      });
+
+      pushNotification({
+        type: 'call',
+        title: 'Appel manqué',
+        body: `<strong>${p.prenom} ${p.nom}</strong> n'a pas répondu<br>${p.telephone}`,
+        actionLabel: 'Rappeler',
+        contactIdx: idx,
+        onAction: () => openDrawer(idx),
+      });
+
+      if (currentDrawerTab === 'activites' && currentDrawerIndex === idx) {
+        renderActivities(p);
+      }
+      updateActivityCount(p);
+    });
+
+    // Simulation: prospect calls back (inbound missed)
+    document.getElementById('simMissedCall2').addEventListener('click', () => {
+      const p = projects[Math.floor(Math.random() * projects.length)];
+      const idx = projects.indexOf(p);
+
+      addActivity(p, {
+        type: 'call',
+        date: new Date(),
+        status: 'missed',
+        duration: 0,
+        direction: 'inbound',
+        user: 'Kays Bouachik',
+        number: p.telephone,
+        aircallId: 'ac_' + Math.random().toString(36).substr(2, 6),
+      });
+
+      pushNotification({
+        type: 'call',
+        title: 'Le prospect a rappelé !',
+        body: `<strong>${p.prenom} ${p.nom}</strong> a essayé de vous joindre<br>${p.telephone} · Appel entrant manqué`,
+        actionLabel: 'Ouvrir la fiche',
+        contactIdx: idx,
+        onAction: () => openDrawer(idx),
+      });
+
+      if (currentDrawerTab === 'activites' && currentDrawerIndex === idx) {
+        renderActivities(p);
+      }
+      updateActivityCount(p);
+    });
+
+    // ===================== PAGE SWITCHING =====================
+    const pageMap = { projets: 'pageProjets', rappels: 'pageRappels', notifications: 'pageNotifications' };
+
+    document.querySelectorAll('.nav-item[data-page]').forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.preventDefault();
+        const page = item.dataset.page;
+
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        item.classList.add('active');
+
+        document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageMap[page]).classList.add('active');
+
+        if (page === 'rappels') renderTasksPage();
+        if (page === 'notifications') renderNotificationsPage();
+      });
+    });
+
+    // ===================== TASK MANAGEMENT =====================
+    const allTasks = [];
+
+    function seedTasks() {
+      const seedData = [
+        { title: 'Rappel 1', type: 'auto', contactIdx: 0, createdAt: new Date('2026-01-30T14:37:00'), dueDate: new Date('2026-01-30T15:37:00'), assignee: 'Ayoub Erahimi', status: 'todo', projectStatus: 'Souscription en cours', price: '82,18', result: null },
+        { title: 'Rappel 1', type: 'auto', contactIdx: 0, createdAt: new Date('2026-01-23T15:31:00'), dueDate: new Date('2026-01-23T16:31:00'), assignee: 'Ayoub Erahimi', status: 'todo', projectStatus: 'Souscription en cours', price: '82,18', result: null },
+        { title: 'Rappel 1', type: 'auto', contactIdx: 0, createdAt: new Date('2026-01-23T15:28:00'), dueDate: new Date('2026-01-23T16:28:00'), assignee: 'Ayoub Erahimi', status: 'todo', projectStatus: 'Devis envoyé', price: '82,18', result: null },
+        { title: 'Rappel 1', type: 'auto', contactIdx: 0, createdAt: new Date('2026-01-21T23:10:00'), dueDate: new Date('2026-01-22T00:10:00'), assignee: 'Ayoub Erahimi', status: 'todo', projectStatus: 'Devis envoyé', price: '82,18', result: null },
+        { title: 'Rappel 1', type: 'auto', contactIdx: 2, createdAt: new Date('2026-01-21T23:10:00'), dueDate: new Date('2026-01-22T00:10:00'), assignee: 'Ayoub Erahimi', status: 'todo', projectStatus: 'Souscription en cours', price: '65,40', result: null },
+        { title: 'Rappel 1', type: 'auto', contactIdx: 0, createdAt: new Date('2026-01-04T18:23:00'), dueDate: new Date('2026-01-04T19:23:00'), assignee: 'Ayoub Erahimi', status: 'todo', projectStatus: 'Devis envoyé', price: '82,18', result: null },
+        { title: 'Rappel 1', type: 'auto', contactIdx: 0, createdAt: new Date('2026-01-04T18:16:00'), dueDate: new Date('2026-01-04T19:16:00'), assignee: 'Ayoub Erahimi', status: 'todo', projectStatus: 'Devis envoyé', price: '82,18', result: null },
+        { title: 'Rappel 1', type: 'auto', contactIdx: 0, createdAt: new Date('2026-01-03T23:25:00'), dueDate: new Date('2026-01-04T00:25:00'), assignee: 'Ayoub Erahimi', status: 'todo', projectStatus: 'Devis envoyé', price: '82,18', result: null },
+        { title: 'Rappel 1', type: 'auto', contactIdx: 0, createdAt: new Date('2026-01-03T22:56:00'), dueDate: new Date('2026-01-03T23:56:00'), assignee: 'Ayoub Erahimi', status: 'todo', projectStatus: 'Devis envoyé', price: '82,18', result: null },
+        { title: 'Rappel 1', type: 'auto', contactIdx: 0, createdAt: new Date('2026-01-03T21:41:00'), dueDate: new Date('2026-01-03T22:41:00'), assignee: 'Ayoub Erahimi', status: 'todo', projectStatus: 'Souscription en cours', price: '82,18', result: null },
+      ];
+      seedData.forEach(t => allTasks.push(t));
+    }
+    seedTasks();
+
+    let currentTaskFilter = 'all';
+
+    function formatDate(d) {
+      const dd = d.getDate().toString().padStart(2, '0');
+      const mm = (d.getMonth() + 1).toString().padStart(2, '0');
+      const hh = d.getHours().toString().padStart(2, '0');
+      const mi = d.getMinutes().toString().padStart(2, '0');
+      return `${dd}/${mm}/${d.getFullYear()} ${hh}:${mi}`;
+    }
+
+    function renderTasksPage(filter) {
+      if (filter) currentTaskFilter = filter;
+
+      const todo = allTasks.filter(t => t.status === 'todo').length;
+      const done = allTasks.filter(t => t.status === 'done').length;
+      const auto = allTasks.filter(t => t.type === 'auto').length;
+      const unassigned = allTasks.filter(t => !t.assignee).length;
+
+      document.getElementById('statTotal').textContent = allTasks.length;
+      document.getElementById('statAuto').textContent = auto;
+      document.getElementById('statTodo').textContent = todo;
+      document.getElementById('statDone').textContent = done;
+      document.getElementById('statUnassigned').textContent = unassigned;
+
+      const search = (document.getElementById('taskSearchInput')?.value || '').toLowerCase();
+      let filtered = allTasks;
+      if (currentTaskFilter === 'todo') filtered = filtered.filter(t => t.status === 'todo');
+      if (currentTaskFilter === 'done') filtered = filtered.filter(t => t.status === 'done');
+      if (search) filtered = filtered.filter(t => t.title.toLowerCase().includes(search));
+
+      filtered.sort((a, b) => b.dueDate - a.dueDate);
+
+      const tbody = document.getElementById('tasksBody');
+      tbody.innerHTML = '';
+
+      filtered.forEach((task, i) => {
+        const p = projects[task.contactIdx] || projects[0];
+        const tr = document.createElement('tr');
+        tr.className = 'task-row';
+        tr.innerHTML = `
+          <td>
+            <div class="task-name-primary">${task.title}</div>
+            <div class="task-name-sub">${formatDate(task.createdAt)}</div>
+          </td>
+          <td>${formatDate(task.dueDate)}</td>
+          <td>
+            <div class="task-contact-cell">
+              <div class="client-avatar ${p.avatarClass}" style="width:30px;height:30px;font-size:10px;">${p.initials}</div>
+              <div class="task-contact-info">
+                <span class="task-contact-name">${p.prenom} ${p.nom}</span>
+                <span class="task-contact-ddn">${p.dateNaissance}</span>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="task-coord">
+              <span><span class="material-symbols-outlined">call</span> ${p.telephone}</span>
+              <span><span class="material-symbols-outlined">mail</span> ${p.email}</span>
+            </div>
+          </td>
+          <td><span class="task-status-badge ${task.status === 'done' ? 'status-done' : 'status-todo'}">${task.status === 'done' ? 'Terminé' : 'À faire'}</span></td>
+          <td>
+            <div class="task-assignee">
+              ${task.assignee ? `<div class="mini-avatar" style="background:#e8dfd4;color:#8b7355;width:26px;height:26px;font-size:10px;border-radius:50%;display:flex;align-items:center;justify-content:center;">${task.assignee.split(' ').map(w=>w[0]).join('')}</div> ${task.assignee}` : '<span style="color:var(--text-light)">—</span>'}
+            </div>
+          </td>
+          <td>
+            <div class="actions-cell">
+              <button class="action-btn" title="Supprimer"><span class="material-symbols-outlined" style="color:var(--red)">delete</span></button>
+              <button class="action-btn" title="Voir"><span class="material-symbols-outlined">open_in_new</span></button>
+            </div>
+          </td>
+        `;
+
+        const realIdx = allTasks.indexOf(task);
+        tr.addEventListener('click', (e) => {
+          if (e.target.closest('.action-btn')) return;
+          openTaskDetail(realIdx);
+        });
+
+        tbody.appendChild(tr);
+      });
+
+      document.querySelectorAll('.task-filter-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.tfilter === currentTaskFilter);
+        tab.onclick = () => renderTasksPage(tab.dataset.tfilter);
+      });
+    }
+
+    document.getElementById('taskSearchInput')?.addEventListener('input', () => renderTasksPage());
+
+    // ===================== TASK DETAIL =====================
+    let currentTaskIdx = null;
+
+    function openTaskDetail(idx) {
+      currentTaskIdx = idx;
+      const task = allTasks[idx];
+      const p = projects[task.contactIdx] || projects[0];
+
+      document.getElementById('taskDetailLeft').innerHTML = `
+        <div class="tdl-title">${task.title} <span class="material-symbols-outlined">warning</span></div>
+        <div class="tdl-subtitle">${task.type === 'auto' ? 'Le système a planifié cette relance automatiquement suite à la création d\'un projet.' : 'Tâche créée manuellement par le conseiller.'}</div>
+        <button class="btn-mark-done" id="tdlMarkDone"><span class="material-symbols-outlined">check_circle</span> Marquer comme terminée</button>
+        <div class="tdl-props-title">Propriétés de la tâche</div>
+        <div class="tdl-prop"><span class="tdl-prop-icon"><span class="material-symbols-outlined">flag</span></span><span class="tdl-prop-label">Statut</span><span class="tdl-prop-value"><span class="task-status-badge ${task.status === 'done' ? 'status-done' : 'status-todo'}">${task.status === 'done' ? 'Terminé' : 'À faire'}</span></span></div>
+        <div class="tdl-prop"><span class="tdl-prop-icon"><span class="material-symbols-outlined">schedule</span></span><span class="tdl-prop-label">Date d'échéance</span><span class="tdl-prop-value">${formatDate(task.dueDate)}</span></div>
+        <div class="tdl-prop"><span class="tdl-prop-icon"><span class="material-symbols-outlined">person</span></span><span class="tdl-prop-label">Assignée à</span><span class="tdl-prop-value">${task.assignee || '—'}</span></div>
+        <div class="tdl-prop"><span class="tdl-prop-icon"><span class="material-symbols-outlined">event</span></span><span class="tdl-prop-label">Créée le</span><span class="tdl-prop-value">${formatDate(task.createdAt)}</span></div>
+        ${task.result ? `<div class="tdl-prop"><span class="tdl-prop-icon"><span class="material-symbols-outlined">assignment_turned_in</span></span><span class="tdl-prop-label">Résultat</span><span class="tdl-prop-value">${task.result}</span></div>` : ''}
+      `;
+
+      const acts = getActivities(p).slice(0, 3);
+      let actsHtml = '';
+      acts.forEach(a => {
+        let label = '', color = '';
+        if (a.type === 'status') { label = a.value; color = 'var(--teal)'; }
+        else if (a.type === 'email') { label = 'Email envoyé'; color = 'var(--blue)'; }
+        else if (a.type === 'call') { label = 'Appel ' + callStatusLabel(a.status).toLowerCase(); color = a.status === 'answered' ? 'var(--green)' : 'var(--red)'; }
+        else if (a.type === 'qualification') { label = a.value; color = 'var(--orange)'; }
+        if (label) {
+          actsHtml += `<div class="tdr-mini-activity"><span class="tdr-mini-dot" style="background:${color}"></span>${label}<span style="margin-left:auto;font-size:11px;color:var(--text-light);">${formatActivityDate(a.date)}</span></div>`;
+        }
+      });
+
+      document.getElementById('taskDetailRight').innerHTML = `
+        <div class="tdr-contact-card">
+          <div class="tdr-contact-row">
+            <div class="client-avatar ${p.avatarClass}" style="width:38px;height:38px;font-size:13px;">${p.initials}</div>
+            <div>
+              <div class="tdr-contact-name">${p.prenom} ${p.nom}</div>
+              <div class="tdr-contact-details">${p.telephone} · ${p.email}<a href="#" class="tdr-details-link" data-cidx="${task.contactIdx}">Détails</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="tdr-project-link">
+          <span>Projet</span>
+          <a href="#" class="tdr-open-project" data-cidx="${task.contactIdx}"><span class="material-symbols-outlined" style="font-size:14px;">open_in_new</span> Ouvrir le projet</a>
+        </div>
+        <div style="margin-bottom:12px;"><span class="offre-badge">${p.offre}</span> <span style="font-size:11px;color:var(--text-light);margin-left:6px;">Créé le ${p.creeLe}</span></div>
+        <div class="tdr-offer-box">
+          <div class="tdr-offer-name">${task.projectStatus || p.statut}</div>
+          <div class="tdr-offer-price">${task.price || '82,18'} €/mois <span class="tdr-offer-price-annual">Soit ${((parseFloat((task.price||'82.18').replace(',','.'))*12).toFixed(2)).replace('.',',')} € par an</span></div>
+          <div class="tdr-offer-meta">
+            <div><span class="meta-label">Date d'effet</span><span class="meta-value">11 mars 2026</span></div>
+            <div><span class="meta-label">Attribué à</span><span class="meta-value">${task.assignee || '—'}</span></div>
+          </div>
+        </div>
+        <div class="tdr-actions">
+          <button class="tdr-action-btn btn-relaunch" id="tdrRelaunch">Relancer et clôturer</button>
+          <button class="tdr-action-btn btn-resume" id="tdrResume">Reprendre et clôturer</button>
+        </div>
+        <div class="tdr-activity-title"><span class="material-symbols-outlined">history</span> Dernières activités</div>
+        ${actsHtml || '<div style="font-size:12px;color:var(--text-light);">Aucune activité</div>'}
+      `;
+
+      document.getElementById('tdlMarkDone').addEventListener('click', () => openCloseTaskModal(idx));
+      document.getElementById('tdrRelaunch').addEventListener('click', () => openCloseTaskModal(idx));
+      document.getElementById('tdrResume').addEventListener('click', () => { closeTaskDetail(); const ci = task.contactIdx; openDrawer(ci); });
+
+      document.querySelectorAll('.tdr-details-link, .tdr-open-project').forEach(link => {
+        link.addEventListener('click', (e) => { e.preventDefault(); closeTaskDetail(); openDrawer(parseInt(link.dataset.cidx)); });
+      });
+
+      document.getElementById('taskDetailPanel').classList.add('open');
+      document.getElementById('taskDetailOverlay').classList.add('open');
+    }
+
+    function closeTaskDetail() {
+      document.getElementById('taskDetailPanel').classList.remove('open');
+      document.getElementById('taskDetailOverlay').classList.remove('open');
+    }
+
+    document.getElementById('taskDetailClose').addEventListener('click', closeTaskDetail);
+    document.getElementById('taskDetailOverlay').addEventListener('click', closeTaskDetail);
+
+    // ===================== CLOSE TASK MODAL =====================
+    function openCloseTaskModal(idx) {
+      currentTaskIdx = idx;
+      const task = allTasks[idx];
+      document.getElementById('ctmTitleText').textContent = `Clôturer la tâche : ${task.title}`;
+      document.getElementById('ctmResult').value = '';
+      document.getElementById('ctmNote').value = '';
+      document.getElementById('closeTaskModal').classList.add('open');
+    }
+
+    function closeCloseTaskModal() {
+      document.getElementById('closeTaskModal').classList.remove('open');
+    }
+
+    document.getElementById('ctmClose').addEventListener('click', closeCloseTaskModal);
+
+    document.getElementById('closeTaskModal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeCloseTaskModal();
+    });
+
+    document.getElementById('ctmSubmit').addEventListener('click', () => {
+      const result = document.getElementById('ctmResult').value;
+      if (!result) {
+        document.getElementById('ctmResult').style.borderColor = 'var(--red)';
+        setTimeout(() => document.getElementById('ctmResult').style.borderColor = '', 2000);
+        return;
+      }
+
+      const task = allTasks[currentTaskIdx];
+      task.status = 'done';
+      task.result = result;
+
+      closeCloseTaskModal();
+      closeTaskDetail();
+      renderTasksPage();
+      showToast(`Tâche "${task.title}" clôturée — ${result}`);
+    });
+
+    // Connect task creation to task list
+    const origTaskSubmit = document.getElementById('taskModalSubmit');
+    const origHandler = origTaskSubmit.onclick;
+    origTaskSubmit.addEventListener('click', () => {
+      const title = document.getElementById('taskTitle').value.trim();
+      const dueDate = document.getElementById('taskDueDate').value;
+      if (!title || !dueDate) return;
+
+      allTasks.unshift({
+        title: title,
+        type: 'manual',
+        contactIdx: currentDrawerIndex,
+        createdAt: new Date(),
+        dueDate: new Date(dueDate),
+        assignee: 'Kays Bouachik',
+        status: 'todo',
+        projectStatus: projects[currentDrawerIndex].statut,
+        price: '82,18',
+        result: null,
+      });
+    });
+
+    // ===================== NOTIFICATIONS PAGE =====================
+    let currentNotifFilter = 'all';
+
+    function renderNotificationsPage(filter) {
+      if (filter) currentNotifFilter = filter;
+
+      let filtered = [...notifHistory];
+      if (currentNotifFilter === 'task') filtered = filtered.filter(n => n.type === 'task');
+      if (currentNotifFilter === 'call') filtered = filtered.filter(n => n.type === 'call');
+      if (currentNotifFilter === 'unread') filtered = filtered.filter(n => !n.read);
+
+      const list = document.getElementById('notifPageList');
+
+      document.querySelectorAll('.notif-page-filter').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nfilter === currentNotifFilter);
+        btn.onclick = () => renderNotificationsPage(btn.dataset.nfilter);
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="notif-page-empty"><span class="material-symbols-outlined">notifications_off</span><p>Aucune notification</p></div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map((n, i) => {
+        const realIdx = notifHistory.indexOf(n);
+        const iconCls = n.type === 'task' ? 'npi-task' : 'npi-call';
+        const icon = n.type === 'task' ? 'task_alt' : 'phone_callback';
+        const actionLabel = n.type === 'task' ? 'Voir la tâche' : 'Ouvrir la fiche';
+        return `
+          <div class="notif-page-item ${n.read ? '' : 'unread'} type-${n.type}" data-nidx="${realIdx}">
+            <div class="npi-icon ${iconCls}"><span class="material-symbols-outlined">${icon}</span></div>
+            <div class="npi-content">
+              <div class="npi-title">${n.title}</div>
+              <div class="npi-body">${n.body}</div>
+              <div class="npi-time">${formatActivityDate(n.date)}</div>
+            </div>
+            <div class="npi-right">
+              ${!n.read ? '<div class="npi-unread-dot"></div>' : ''}
+              <button class="npi-action-btn" data-nidx="${realIdx}">${actionLabel}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.npi-action-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = parseInt(btn.dataset.nidx);
+          const n = notifHistory[idx];
+          n.read = true;
+          updateNavBadge();
+          renderNotificationsPage();
+
+          if (n.contactIdx !== null && n.contactIdx !== undefined) {
+            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+            document.querySelector('.nav-item[data-page="projets"]').classList.add('active');
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            document.getElementById('pageProjets').classList.add('active');
+            openDrawer(n.contactIdx);
+          }
+        });
+      });
+
+      list.querySelectorAll('.notif-page-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const idx = parseInt(item.dataset.nidx);
+          notifHistory[idx].read = true;
+          updateNavBadge();
+          renderNotificationsPage();
+        });
+      });
+    }
+
+    document.getElementById('btnMarkAllRead').addEventListener('click', () => {
+      notifHistory.forEach(n => n.read = true);
+      updateNavBadge();
+      renderNotificationsPage();
+      showToast('Toutes les notifications marquées comme lues');
+    });
+
+    // ===================== INIT =====================
+    updateNavBadge();
+    renderTable();
+    renderPagination();
+  </script>
+</body>
+</html>
